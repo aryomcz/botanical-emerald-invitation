@@ -1,26 +1,254 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "SymphonyPro";
+  src: url("/fonts/symphony-pro.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BohemeFloral";
+  src: url("/fonts/boheme-floral.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Exmouth";
+  src: url("/fonts/exmouth.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-velvet: #0b1912;
+  --bg-emerald: #132b20;
+  --bg-emerald-mid: #1b3b2b;
+  --bg-olive: #4d594a;
+  --bg-pine: #08120d;
+  --bg-ivory: #f6eedc;
+  --bg-parchment: #ede3cb;
+  --text-ivory: #f6eedc;
+  --text-sage: #b9c4b0;
+  --text-forest: #17271d;
+  --text-forest-muted: #465747;
+  --accent-gold: #c8a96a;
+  --accent-gold-soft: #e2c896;
+
+  --text-heading: clamp(1.85rem, 3.2vw, 2.4rem);
+  --text-body: 0.96rem;
+  --text-sm: 0.84rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-velvet: var(--bg-velvet);
+  --color-emerald: var(--bg-emerald);
+  --color-olive: var(--bg-olive);
+  --color-pine: var(--bg-pine);
+  --color-ivory: var(--bg-ivory);
+  --color-parchment: var(--bg-parchment);
+  --color-gold: var(--accent-gold);
+  --color-gold-soft: var(--accent-gold-soft);
+  --font-symphony: "SymphonyPro", var(--font-cormorant), cursive;
+  --font-boheme: "BohemeFloral", var(--font-instrument), serif;
+  --font-exmouth: "Exmouth", var(--font-cormorant), cursive;
+  --font-instrument: var(--font-instrument), serif;
+  --font-cormorant: var(--font-cormorant), serif;
+  --font-eb: var(--font-eb), serif;
+  --font-playfair: var(--font-playfair), serif;
+  --font-script: "Exmouth", "SymphonyPro", cursive;
+  --font-serif: var(--font-cormorant), serif;
+  --font-sans: var(--font-eb), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: var(--bg-pine);
+  color: var(--text-ivory);
+}
+
+/* Burgundy-vintage hijau-gelap crushed emerald velvet backdrop */
+.bv-velvet,
+.surface-velvet {
+  background-color: var(--bg-velvet);
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(44, 86, 63, 0.34), rgba(8, 18, 13, 0.84) 82%),
+    url("/assets/ref/owlink/7e56d6d0-d8d5-11f1-b610-6fa5a6b0bfa3.jpg");
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat;
+}
+
+.bv-velvet-deep,
+.surface-pine {
+  background-color: var(--bg-pine);
+  background-image:
+    linear-gradient(to bottom, rgba(7, 16, 11, 0.72), rgba(11, 25, 18, 0.76)),
+    url("/assets/ref/owlink/7ef93150-d8d5-11f1-b610-6fa5a6b0bfa3.jpg");
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat;
+}
+
+.bv-paper,
+.surface-ivory {
+  background-color: var(--bg-ivory);
+  background-image:
+    linear-gradient(to bottom, rgba(246, 238, 220, 0.78), rgba(237, 227, 203, 0.84)),
+    url("/assets/textures/ivory-cotton-paper.webp");
+  background-size: auto, 420px 420px;
+  background-repeat: repeat;
+}
+
+.deckled-paper {
+  background-color: var(--bg-ivory);
+  background-image:
+    linear-gradient(to bottom, rgba(246, 238, 220, 0.84), rgba(237, 227, 203, 0.9)),
+    url("/assets/textures/ivory-cotton-paper.webp");
+  background-size: auto, 420px 420px;
+  box-shadow:
+    0 24px 55px -16px rgba(5, 13, 9, 0.65),
+    0 0 0 1px rgba(200, 169, 106, 0.35);
+}
+
+.font-symphony {
+  font-family: var(--font-symphony);
+}
+
+.font-boheme {
+  font-family: var(--font-boheme);
+}
+
+.font-exmouth {
+  font-family: var(--font-exmouth);
+}
+
+.font-instrument {
+  font-family: var(--font-instrument);
+}
+
+.font-cormorant {
+  font-family: var(--font-cormorant);
+}
+
+.font-eb {
+  font-family: var(--font-eb);
+}
+
+.font-playfair {
+  font-family: var(--font-playfair);
+}
+
+.section-heading {
+  font-family: var(--font-instrument);
+  font-size: var(--text-heading);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.body-copy {
+  font-family: var(--font-eb);
+  font-size: var(--text-body);
+  line-height: 1.68;
+}
+
+.meta-copy {
+  font-family: var(--font-cormorant);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Reference-accurate botanical sway keyframes from annajeremiah.katsudoto.id */
+@keyframes animLeft {
+  0%,
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(2.6deg) translate3d(2px, -2px, 0);
+  }
+}
+
+@keyframes animRight {
+  0%,
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-2.6deg) translate3d(-2px, -2px, 0);
+  }
+}
+
+@keyframes animCenter {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.1deg);
+  }
+}
+
+@keyframes goyang {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+.animate-vinyl-spin {
+  animation: slowSpin 9s linear infinite;
+}
+
+.animate-sway-left {
+  animation: animLeft 7.2s ease-in-out infinite;
+  transform-origin: bottom left;
+}
+
+.animate-sway-right {
+  animation: animRight 7.8s ease-in-out infinite;
+  transform-origin: bottom right;
+}
+
+.animate-sway-center {
+  animation: animCenter 6.4s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.animate-goyang {
+  animation: goyang 5.8s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vinyl-spin,
+  .animate-sway-left,
+  .animate-sway-right,
+  .animate-sway-center,
+  .animate-goyang {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,0 +1,120 @@
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { INVITATION_DATA } from "@/lib/invitation-data";
+import { PolaroidCard } from "@/components/ui/PolaroidCard";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+export function HorizontalGallery() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const section = sectionRef.current;
+      const track = trackRef.current;
+      if (prefersReduced || !section || !track) return;
+
+      const getDistance = () => Math.max(0, track.scrollWidth - section.clientWidth + 32);
+
+      gsap.to(track, {
+        x: () => -getDistance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () => `+=${Math.max(420, getDistance())}`,
+          pin: true,
+          scrub: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (progressRef.current) {
+              progressRef.current.style.transform = `scaleX(${Math.max(0.12, self.progress)})`;
+            }
+          },
+        },
+      });
+    },
+    { scope: sectionRef }
+  );
+
+  return (
+    <section
+      ref={sectionRef}
+      id="galeri"
+      aria-label="Galeri potret kebersamaan"
+      className="bv-velvet-deep relative flex h-dvh w-full flex-col justify-between overflow-hidden py-12"
+    >
+      {/* Velvet theater curtain texture */}
+      <div className="pointer-events-none absolute inset-0 opacity-22 mix-blend-soft-light">
+        <Image
+          src="/assets/ref/katsudoto/bg-ff.png"
+          alt=""
+          fill
+          sizes="430px"
+          className="object-cover"
+        />
+      </div>
+
+      {/* Floral accent corners */}
+      <Image
+        src="/assets/ref/katsudoto/Orn-16.png"
+        alt=""
+        width={130}
+        height={210}
+        aria-hidden="true"
+        className="animate-sway-right pointer-events-none absolute -top-4 -right-5 z-0 w-28 opacity-55"
+      />
+
+      <div className="relative z-10 px-6 text-center">
+        <p className="font-cormorant text-[11px] font-semibold tracking-[0.3em] uppercase text-[#C8A96A]">
+          Sweet Memories
+        </p>
+        <h2 className="section-heading mt-1 text-[#F6EEDC]">Potret Kebersamaan</h2>
+        <p className="body-copy mx-auto mt-2 max-w-[34ch] text-[#B9C4B0]">
+          Rangkaian kenangan menjelang hari bahagia kami.
+        </p>
+      </div>
+
+      <div className="relative z-10 flex flex-1 items-center overflow-hidden">
+        <div
+          ref={trackRef}
+          className="flex w-max items-center gap-6 px-8 will-change-transform"
+        >
+          {INVITATION_DATA.galleryPhotos.map((photo, idx) => (
+            <div key={`${photo.caption}-${idx}`} className="w-[265px] shrink-0">
+              <PolaroidCard
+                src={photo.src}
+                alt={photo.alt}
+                caption={photo.caption}
+                withOrchidTape={idx % 2 === 0}
+                sizes="265px"
+                className={idx % 2 === 0 ? "-rotate-[1.8deg]" : "rotate-[1.8deg]"}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="relative z-10 px-6">
+        <div className="h-[2px] w-full overflow-hidden rounded-full bg-[#1E3A2F]">
+          <div
+            ref={progressRef}
+            className="h-full origin-left bg-[#C8A96A] will-change-transform"
+            style={{ transform: "scaleX(0.12)" }}
+          />
+        </div>
+        <p className="font-cormorant mt-2.5 text-center text-xs tracking-[0.2em] uppercase text-[#C8A96A]/90">
+          Geser halaman ke bawah untuk menelusuri galeri
+        </p>
+      </div>
+    </section>
+  );
+}
