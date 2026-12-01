@@ -1,11 +1,30 @@
+"use client";
+
 import Image from "next/image";
-import { INVITATION_DATA } from "@/lib/invitation-data";
+import { INVITATION_DATA, type LightboxSlide } from "@/lib/invitation-data";
 import { BotanicalSection } from "@/components/ui/BotanicalSection";
 import { OvalLacePortrait } from "@/components/ui/OvalLacePortrait";
 import { LaceDivider } from "@/components/ui/LaceDivider";
+import { usePhotoLightbox } from "@/components/PhotoLightboxProvider";
+
+const COUPLE_PORTRAIT_SLIDES: LightboxSlide[] = [
+  {
+    src: "/photos/bride.webp",
+    alt: `Potret ${INVITATION_DATA.couple.brideFull}`,
+    title: `The Bride · ${INVITATION_DATA.couple.brideFull}`,
+    description: INVITATION_DATA.couple.brideParents,
+  },
+  {
+    src: "/photos/groom.webp",
+    alt: `Potret ${INVITATION_DATA.couple.groomFull}`,
+    title: `The Groom · ${INVITATION_DATA.couple.groomFull}`,
+    description: INVITATION_DATA.couple.groomParents,
+  },
+];
 
 export function BrideGroomSection() {
   const { couple } = INVITATION_DATA;
+  const { openLightbox } = usePhotoLightbox();
 
   return (
     <BotanicalSection id="mempelai" variant="ivory" bottomLace className="py-16">
@@ -46,6 +65,7 @@ export function BrideGroomSection() {
               alt={`Potret ${couple.brideFull}`}
               variant="lace"
               sizes="280px"
+              onClick={() => openLightbox(COUPLE_PORTRAIT_SLIDES, 0)}
             />
             <Image
               src="/assets/ref/katsudoto/Orn-14.png"
@@ -57,7 +77,7 @@ export function BrideGroomSection() {
             />
           </div>
 
-          <span className="font-boheme mt-4 text-[2.3rem] leading-none text-[#8E6F36]">
+          <span className="font-boheme mt-4 text-[2.3rem] leading-none text-[#785A26]">
             The Bride
           </span>
           <h3 className="font-instrument mt-1 text-[1.75rem] leading-tight text-[#17271D]">
@@ -83,6 +103,7 @@ export function BrideGroomSection() {
               alt={`Potret ${couple.groomFull}`}
               variant="lace"
               sizes="280px"
+              onClick={() => openLightbox(COUPLE_PORTRAIT_SLIDES, 1)}
             />
             <Image
               src="/assets/ref/owlink/7dc82b60-d8d5-11f1-b610-6fa5a6b0bfa3.png"
@@ -94,7 +115,7 @@ export function BrideGroomSection() {
             />
           </div>
 
-          <span className="font-boheme mt-4 text-[2.3rem] leading-none text-[#8E6F36]">
+          <span className="font-boheme mt-4 text-[2.3rem] leading-none text-[#785A26]">
             The Groom
           </span>
           <h3 className="font-instrument mt-1 text-[1.75rem] leading-tight text-[#17271D]">

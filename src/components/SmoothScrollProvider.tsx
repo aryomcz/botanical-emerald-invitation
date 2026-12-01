@@ -9,10 +9,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollProviderProps {
   locked: boolean;
+  paused?: boolean;
   children: ReactNode;
 }
 
-export function SmoothScrollProvider({ locked, children }: SmoothScrollProviderProps) {
+export function SmoothScrollProvider({
+  locked,
+  paused = false,
+  children,
+}: SmoothScrollProviderProps) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -68,6 +73,16 @@ export function SmoothScrollProvider({ locked, children }: SmoothScrollProviderP
       window.clearTimeout(timerId);
     };
   }, [locked]);
+
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (locked) return;
+    if (paused) {
+      lenis?.stop();
+    } else {
+      lenis?.start();
+    }
+  }, [locked, paused]);
 
   return <>{children}</>;
 }

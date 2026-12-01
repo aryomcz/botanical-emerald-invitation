@@ -1,16 +1,27 @@
+"use client";
+
 import Image from "next/image";
-import { INVITATION_DATA } from "@/lib/invitation-data";
+import { INVITATION_DATA, type LightboxSlide } from "@/lib/invitation-data";
 import { BotanicalSection } from "@/components/ui/BotanicalSection";
+import { usePhotoLightbox } from "@/components/PhotoLightboxProvider";
+
+const DRESSCODE_SLIDES: LightboxSlide[] = [
+  {
+    src: "/assets/ref/owlink/f2c70d10-8f46-11f1-bede-073a9ab518d4.png",
+    alt: "Contoh tekstur kain linen hangat untuk panduan busana",
+    title: "Inspirasi Tekstur Kain Tamu",
+    description: "Linen, Silk, atau Velvet bernuansa hijau botani, gading, dan cokelat bumi.",
+  },
+];
 
 export function DresscodeSection() {
+  const { openLightbox } = usePhotoLightbox();
+
   return (
     <BotanicalSection id="dresscode" variant="ivory" topLace bottomLace className="py-18">
       <div className="deckled-paper relative mx-auto rounded-sm px-6 py-11 text-center text-[#17271D]">
         {/* Top Wax Seal */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none mx-auto -mt-18 mb-3 h-20 w-20"
-        >
+        <div aria-hidden="true" className="pointer-events-none mx-auto -mt-18 mb-3 h-20 w-20">
           <Image
             src="/assets/ornaments/wax-seal-gold.webp"
             alt=""
@@ -38,21 +49,26 @@ export function DresscodeSection() {
           Dengan penuh kehangatan, kami mengundang Anda mengenakan busana bernuansa hijau botani, gading, atau cokelat bumi.
         </p>
 
-        {/* Reference Linen Fabric Swatch Preview */}
-        <div className="mx-auto mt-6 w-36 overflow-hidden rounded-md border border-[#C8A96A]/55 p-1 shadow-sm">
+        {/* Reference Linen Fabric Swatch Preview (Clickable for Lightbox) */}
+        <button
+          type="button"
+          onClick={() => openLightbox(DRESSCODE_SLIDES, 0)}
+          aria-label="Perbesar contoh tekstur kain panduan busana"
+          className="group mx-auto mt-6 block w-36 cursor-zoom-in overflow-hidden rounded-md border border-[#C8A96A]/55 p-1 shadow-sm transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A2F]"
+        >
           <div className="relative h-16 w-full overflow-hidden rounded-xs">
             <Image
               src="/assets/ref/owlink/f2c70d10-8f46-11f1-bede-073a9ab518d4.png"
               alt="Contoh tekstur kain linen hangat"
               fill
               sizes="144px"
-              className="object-cover"
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
           </div>
-          <p className="font-cormorant mt-1 text-[10px] tracking-[0.18em] uppercase text-[#465747]">
+          <span className="font-cormorant mt-1 block text-[10px] tracking-[0.18em] uppercase text-[#465747]">
             Linen &bull; Silk &bull; Velvet
-          </p>
-        </div>
+          </span>
+        </button>
 
         <div className="mt-7 grid grid-cols-2 gap-5">
           {INVITATION_DATA.dresscodeSwatches.map((swatch, idx) => (

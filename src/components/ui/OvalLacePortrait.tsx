@@ -7,6 +7,7 @@ interface OvalLacePortraitProps {
   priority?: boolean;
   sizes?: string;
   className?: string;
+  onClick?: () => void;
 }
 
 export function OvalLacePortrait({
@@ -16,9 +17,15 @@ export function OvalLacePortrait({
   priority = false,
   sizes = "280px",
   className = "",
+  onClick,
 }: OvalLacePortraitProps) {
-  if (variant === "baroque") {
-    return (
+  const isInteractive = Boolean(onClick);
+  const photoMotionClass = isInteractive
+    ? "transition-transform duration-300 group-hover:scale-[1.04]"
+    : "";
+
+  const frameContent =
+    variant === "baroque" ? (
       <div className={`relative mx-auto aspect-square w-full max-w-[270px] ${className}`}>
         <Image
           src="/assets/ref/owlink/1b182ec0-a6e4-11f1-936a-b31ba3a96399.png"
@@ -36,35 +43,47 @@ export function OvalLacePortrait({
             fill
             priority={priority}
             sizes={sizes}
-            className="object-cover object-[50%_20%] sepia-[0.12] contrast-[1.04]"
+            className={`object-cover object-[50%_20%] sepia-[0.12] contrast-[1.04] ${photoMotionClass}`}
           />
         </div>
       </div>
+    ) : (
+      <div className={`relative mx-auto aspect-[4/3] w-full max-w-[300px] ${className}`}>
+        <div className="absolute inset-[13%_16%] overflow-hidden rounded-[50%] bg-[#12261D] shadow-[inset_0_0_24px_rgba(8,18,13,0.45)]">
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            priority={priority}
+            sizes={sizes}
+            className={`object-cover object-[50%_20%] ${photoMotionClass}`}
+          />
+        </div>
+
+        <Image
+          src="/assets/ref/katsudoto/frame-cover.png"
+          alt=""
+          fill
+          aria-hidden="true"
+          priority={priority}
+          sizes={sizes}
+          className="pointer-events-none object-contain drop-shadow-[0_14px_28px_rgba(6,14,10,0.58)]"
+        />
+      </div>
     );
+
+  if (!onClick) {
+    return frameContent;
   }
 
   return (
-    <div className={`relative mx-auto aspect-[4/3] w-full max-w-[300px] ${className}`}>
-      <div className="absolute inset-[13%_16%] overflow-hidden rounded-[50%] bg-[#12261D] shadow-[inset_0_0_24px_rgba(8,18,13,0.45)]">
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          priority={priority}
-          sizes={sizes}
-          className="object-cover object-[50%_20%]"
-        />
-      </div>
-
-      <Image
-        src="/assets/ref/katsudoto/frame-cover.png"
-        alt=""
-        fill
-        aria-hidden="true"
-        priority={priority}
-        sizes={sizes}
-        className="pointer-events-none object-contain drop-shadow-[0_14px_28px_rgba(6,14,10,0.58)]"
-      />
-    </div>
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={`Perbesar foto ${alt}`}
+      className="group block w-full cursor-zoom-in rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFC896]"
+    >
+      {frameContent}
+    </button>
   );
 }

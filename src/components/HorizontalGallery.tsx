@@ -5,12 +5,21 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { INVITATION_DATA } from "@/lib/invitation-data";
+import { INVITATION_DATA, type LightboxSlide } from "@/lib/invitation-data";
 import { PolaroidCard } from "@/components/ui/PolaroidCard";
+import { usePhotoLightbox } from "@/components/PhotoLightboxProvider";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+const GALLERY_SLIDES: LightboxSlide[] = INVITATION_DATA.galleryPhotos.map((photo) => ({
+  src: photo.src,
+  alt: photo.alt,
+  title: INVITATION_DATA.couple.shortNames,
+  description: photo.caption,
+}));
+
 export function HorizontalGallery() {
+  const { openLightbox } = usePhotoLightbox();
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -30,9 +39,10 @@ export function HorizontalGallery() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () => `+=${Math.max(420, getDistance())}`,
+          end: () => `+=${Math.max(460, getDistance())}`,
           pin: true,
           scrub: 1,
+          refreshPriority: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             if (progressRef.current) {
@@ -50,7 +60,7 @@ export function HorizontalGallery() {
       ref={sectionRef}
       id="galeri"
       aria-label="Galeri potret kebersamaan"
-      className="bv-velvet-deep relative flex h-dvh w-full flex-col justify-between overflow-hidden py-12"
+      className="bv-velvet-deep relative flex h-dvh w-full flex-col justify-between overflow-hidden py-14 sm:py-16"
     >
       {/* Velvet theater curtain texture */}
       <div className="pointer-events-none absolute inset-0 opacity-22 mix-blend-soft-light">
@@ -79,24 +89,27 @@ export function HorizontalGallery() {
         </p>
         <h2 className="section-heading mt-1 text-[#F6EEDC]">Potret Kebersamaan</h2>
         <p className="body-copy mx-auto mt-2 max-w-[34ch] text-[#B9C4B0]">
-          Rangkaian kenangan menjelang hari bahagia kami.
+          Rangkaian kenangan menjelang hari bahagia kami. Klik foto untuk memperbesar.
         </p>
       </div>
 
-      <div className="relative z-10 flex flex-1 items-center overflow-hidden">
+      {/* Generous vertical breathing room so rotated Polaroids & orchids never clip */}
+      <div className="relative z-10 flex flex-1 items-center overflow-x-hidden overflow-y-visible py-10">
         <div
           ref={trackRef}
           className="flex w-max items-center gap-6 px-8 will-change-transform"
         >
           {INVITATION_DATA.galleryPhotos.map((photo, idx) => (
-            <div key={`${photo.caption}-${idx}`} className="w-[265px] shrink-0">
+            <div key={`${photo.caption}-${idx}`} className="w-[218px] shrink-0 py-3">
               <PolaroidCard
                 src={photo.src}
                 alt={photo.alt}
                 caption={photo.caption}
                 withOrchidTape={idx % 2 === 0}
-                sizes="265px"
+                compact
+                sizes="218px"
                 className={idx % 2 === 0 ? "-rotate-[1.8deg]" : "rotate-[1.8deg]"}
+                onClick={() => openLightbox(GALLERY_SLIDES, idx)}
               />
             </div>
           ))}

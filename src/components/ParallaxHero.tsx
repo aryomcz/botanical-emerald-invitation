@@ -5,12 +5,23 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { INVITATION_DATA } from "@/lib/invitation-data";
+import { INVITATION_DATA, type LightboxSlide } from "@/lib/invitation-data";
 import { OvalLacePortrait } from "@/components/ui/OvalLacePortrait";
+import { usePhotoLightbox } from "@/components/PhotoLightboxProvider";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+const HERO_SLIDES: LightboxSlide[] = [
+  {
+    src: "/photos/couple-hero.webp",
+    alt: "Potret Nadia dan Arga di taman botani berkabut",
+    title: INVITATION_DATA.couple.shortNames,
+    description: `${INVITATION_DATA.dateDisplay} · ${INVITATION_DATA.venueShort}`,
+  },
+];
+
 export function ParallaxHero() {
+  const { openLightbox } = usePhotoLightbox();
   const heroRef = useRef<HTMLElement>(null);
   const bgLayerRef = useRef<HTMLDivElement>(null);
   const mistLayerRef = useRef<HTMLDivElement>(null);
@@ -30,11 +41,16 @@ export function ParallaxHero() {
         scrub: 0.65,
       };
 
-      gsap.to(bgLayerRef.current, { yPercent: 18, ease: "none", scrollTrigger: trigger });
-      gsap.to(mistLayerRef.current, { yPercent: 26, ease: "none", scrollTrigger: trigger });
-      gsap.to(focalLayerRef.current, { yPercent: 8, ease: "none", scrollTrigger: trigger });
-      gsap.to(floraLeftRef.current, { yPercent: -18, xPercent: -5, ease: "none", scrollTrigger: trigger });
-      gsap.to(floraRightRef.current, { yPercent: -22, xPercent: 5, ease: "none", scrollTrigger: trigger });
+      const layers: Array<[HTMLDivElement | null, gsap.TweenVars]> = [
+        [bgLayerRef.current, { yPercent: 18 }],
+        [mistLayerRef.current, { yPercent: 26 }],
+        [focalLayerRef.current, { yPercent: 8 }],
+        [floraLeftRef.current, { yPercent: -18, xPercent: -5 }],
+        [floraRightRef.current, { yPercent: -22, xPercent: 5 }],
+      ];
+      for (const [el, vars] of layers) {
+        if (el) gsap.to(el, { ...vars, ease: "none", scrollTrigger: trigger });
+      }
     },
     { scope: heroRef }
   );
@@ -118,6 +134,7 @@ export function ParallaxHero() {
           priority
           sizes="260px"
           className="mt-4 max-w-[245px]"
+          onClick={() => openLightbox(HERO_SLIDES, 0)}
         />
 
         <h1 className="font-exmouth mt-5 text-[3.4rem] leading-[0.9] text-[#F6EEDC] drop-shadow-[0_6px_18px_rgba(0,0,0,0.7)]">

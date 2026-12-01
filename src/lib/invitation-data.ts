@@ -23,27 +23,70 @@ export interface GalleryPhoto {
   caption: string;
 }
 
+export interface LightboxPhotoItem {
+  src: string;
+  alt: string;
+  title: string;
+  description: string;
+}
+
 export interface DresscodeSwatch {
   name: string;
   hex: string;
   note: string;
 }
 
+export interface LightboxSlide {
+  src: string;
+  alt: string;
+  title?: string;
+  description?: string;
+}
+
+const COUPLE = {
+  shortNames: "Nadia & Arga",
+  brideShort: "Nadia",
+  groomShort: "Arga",
+  brideFull: "Nadia Larasati, S.Ars.",
+  brideParents: "Putri pertama dari Bapak H. Hendra Wijaya & Ibu Hj. Ratna Sari",
+  groomFull: "Arga Pramudya, S.T.",
+  groomParents: "Putra kedua dari Bapak Ir. Bambang Sutrisno & Ibu Dra. Dewi Kartika",
+};
+
 export const INVITATION_DATA = {
-  couple: {
-    shortNames: "Nadia & Arga",
-    brideShort: "Nadia",
-    groomShort: "Arga",
-    brideFull: "Nadia Larasati, S.Ars.",
-    brideParents: "Putri pertama dari Bapak H. Hendra Wijaya & Ibu Hj. Ratna Sari",
-    groomFull: "Arga Pramudya, S.T.",
-    groomParents: "Putra kedua dari Bapak Ir. Bambang Sutrisno & Ibu Dra. Dewi Kartika",
+  couple: COUPLE,
+  cover: {
+    dateCompact: "12 . 12 . 2026",
+    timeBrief: "Sabtu • 08.30 WIB",
+    venueBrief: "Plataran Hutan Kota",
+    photos: [
+      {
+        src: "/photos/couple-hero.webp",
+        alt: `Potret prewedding ${COUPLE.shortNames}`,
+        title: COUPLE.shortNames,
+        description: "Potret Pratinjau Sampul Undangan",
+      },
+      {
+        src: "/photos/bride.webp",
+        alt: `Potret ${COUPLE.brideFull}`,
+        title: `The Bride · ${COUPLE.brideShort}`,
+        description: COUPLE.brideFull,
+      },
+      {
+        src: "/photos/groom.webp",
+        alt: `Potret ${COUPLE.groomFull}`,
+        title: `The Groom · ${COUPLE.groomShort}`,
+        description: COUPLE.groomFull,
+      },
+    ] satisfies LightboxSlide[],
   },
   dateISO: "2026-12-12T08:30:00+07:00",
   dateEndISO: "2026-12-12T14:00:00+07:00",
   dateDisplay: "Sabtu, 12 Desember 2026",
   venueShort: "Plataran Hutan Kota, Jakarta",
   mapsUrl: "https://maps.google.com/?q=Plataran+Hutan+Kota+Senayan+Jakarta",
+  mapsEmbedUrl:
+    "https://www.google.com/maps?q=Plataran+Hutan+Kota+Senayan+Jakarta&output=embed",
   // shortcut: local synthesized ambient WAV loop; replace with your custom .mp3 in public/audio/ when ready
   audioSrc: "/audio/eternal-bloom.wav",
   quote: {
@@ -142,21 +185,14 @@ export function sanitizeGuestName(raw?: string): string {
   return cleaned && cleaned.length > 0 ? cleaned : "Bapak/Ibu/Saudara/i";
 }
 
-export function buildCalendarIcs(): string {
-  return [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Nadia & Arga Wedding//ID",
-    "CALSCALE:GREGORIAN",
-    "BEGIN:VEVENT",
-    "UID:nadia-arga-20261212@botanical-emerald",
-    "DTSTAMP:20261130T000000Z",
-    "DTSTART:20261212T013000Z",
-    "DTEND:20261212T070000Z",
-    "SUMMARY:Pernikahan Nadia & Arga",
-    "LOCATION:Plataran Hutan Kota, Senayan, Jakarta Selatan",
-    "DESCRIPTION:Akad Nikah (08.30 WIB) dan Resepsi Pernikahan (11.30 WIB) Nadia & Arga.",
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
+export function buildGoogleCalendarUrl(): string {
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: "Pernikahan Nadia & Arga",
+    dates: "20261212T013000Z/20261212T070000Z",
+    details:
+      "Akad Nikah (08.30 WIB) dan Resepsi Pernikahan (11.30 WIB) Nadia & Arga di Plataran Hutan Kota, Senayan, Jakarta Selatan.",
+    location: "Plataran Hutan Kota, Senayan, Jakarta Selatan",
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }

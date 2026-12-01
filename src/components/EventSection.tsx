@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { CalendarPlus, MapPin } from "lucide-react";
-import { buildCalendarIcs, INVITATION_DATA } from "@/lib/invitation-data";
+import { buildGoogleCalendarUrl, INVITATION_DATA } from "@/lib/invitation-data";
 import { BotanicalSection } from "@/components/ui/BotanicalSection";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { LaceDivider } from "@/components/ui/LaceDivider";
@@ -41,24 +41,14 @@ export function EventSection() {
     };
   }, []);
 
-  const handleDownloadCalendar = () => {
-    const blob = new Blob([buildCalendarIcs()], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "nadia-arga-wedding.ics";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
-
   const units = [
     { label: "Hari", value: timeLeft ? String(timeLeft.days).padStart(2, "0") : "--" },
     { label: "Jam", value: timeLeft ? String(timeLeft.hours).padStart(2, "0") : "--" },
     { label: "Menit", value: timeLeft ? String(timeLeft.minutes).padStart(2, "0") : "--" },
     { label: "Detik", value: timeLeft ? String(timeLeft.seconds).padStart(2, "0") : "--" },
   ];
+
+  const googleCalendarUrl = buildGoogleCalendarUrl();
 
   return (
     <BotanicalSection id="acara" variant="velvet" className="py-16">
@@ -89,7 +79,7 @@ export function EventSection() {
         ))}
       </div>
 
-      {/* Crocheted Lace Framed Ivory Schedule Card */}
+      {/* Crocheted Lace Framed Ivory Schedule Card + Map Embed Frame */}
       <div className="relative mx-auto mt-10 w-full px-3 py-5">
         <Image
           src="/assets/ref/owlink/a0be78f0-a747-11f1-9c5a-bb60aecbb6e7.png"
@@ -124,7 +114,28 @@ export function EventSection() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col items-center gap-3.5 border-t border-[#C8A96A]/35 pt-7">
+          {/* Vintage Gold-Framed Embedded Location Map */}
+          <div className="mt-8 overflow-hidden rounded-md border border-[#C8A96A]/65 bg-[#12261D]/8 p-1.5 shadow-inner">
+            <div className="flex items-center justify-between px-2 py-1.5 text-left">
+              <span className="font-cormorant text-[11px] font-bold tracking-[0.2em] uppercase text-[#6D5A35]">
+                Peta Lokasi Acara
+              </span>
+              <span className="font-eb text-xs text-[#465747]">Senayan, Jakarta</span>
+            </div>
+            <div className="overflow-hidden rounded-sm border border-[#C8A96A]/45 bg-[#EAE4D7]">
+              <iframe
+                title="Peta Lokasi Plataran Hutan Kota Jakarta"
+                src={INVITATION_DATA.mapsEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="h-48 w-full border-0"
+              />
+            </div>
+          </div>
+
+          {/* CTA Actions: Direct Google Maps & Google Calendar */}
+          <div className="mt-7 flex flex-col items-center gap-3.5 border-t border-[#C8A96A]/35 pt-7">
             <ActionButton
               href={INVITATION_DATA.mapsUrl}
               target="_blank"
@@ -136,14 +147,16 @@ export function EventSection() {
               <span>Buka Google Maps</span>
             </ActionButton>
 
-            <button
-              type="button"
-              onClick={handleDownloadCalendar}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-cormorant text-[0.95rem] font-semibold tracking-wide text-[#1E3A2F] underline decoration-[#C8A96A] underline-offset-4 transition-[color,opacity] duration-200 hover:text-[#12261D] hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A2F]"
+            <ActionButton
+              href={googleCalendarUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="gold"
+              className="w-full justify-center"
             >
-              <CalendarPlus className="h-4 w-4 text-[#8E6F36]" aria-hidden="true" />
-              <span>Simpan ke Kalender (.ics)</span>
-            </button>
+              <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+              <span>Simpan ke Google Calendar</span>
+            </ActionButton>
           </div>
         </div>
       </div>
