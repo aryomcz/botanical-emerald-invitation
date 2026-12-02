@@ -23,6 +23,7 @@ export function OvalLacePortrait({
   const photoMotionClass = isInteractive
     ? "transition-transform duration-300 group-hover:scale-[1.04]"
     : "";
+  const loadingMode = priority ? "eager" : "lazy";
 
   const frameContent =
     variant === "baroque" ? (
@@ -32,7 +33,7 @@ export function OvalLacePortrait({
           alt=""
           fill
           aria-hidden="true"
-          priority={priority}
+          loading={loadingMode}
           sizes={sizes}
           className="object-contain drop-shadow-[0_20px_42px_rgba(4,10,7,0.72)]"
         />
@@ -41,33 +42,33 @@ export function OvalLacePortrait({
             src={src}
             alt={alt}
             fill
-            priority={priority}
+            loading={loadingMode}
             sizes={sizes}
             className={`object-cover object-[50%_20%] sepia-[0.12] contrast-[1.04] ${photoMotionClass}`}
           />
         </div>
       </div>
     ) : (
-      <div className={`relative mx-auto aspect-[4/3] w-full max-w-[300px] ${className}`}>
-        <div className="absolute inset-[13%_16%] overflow-hidden rounded-[50%] bg-[#12261D] shadow-[inset_0_0_24px_rgba(8,18,13,0.45)]">
+      <div className={`relative mx-auto aspect-[845/1054] w-full max-w-[300px] ${className}`}>
+        <div className="absolute inset-[19.5%_24.5%_20.5%_24.5%] overflow-hidden rounded-[50%] bg-[#12261D] shadow-[inset_0_0_22px_rgba(8,18,13,0.42)]">
           <Image
             src={src}
             alt={alt}
             fill
-            priority={priority}
+            loading={loadingMode}
             sizes={sizes}
-            className={`object-cover object-[50%_20%] ${photoMotionClass}`}
+            className={`object-cover object-[50%_18%] ${photoMotionClass}`}
           />
         </div>
 
         <Image
-          src="/assets/ref/katsudoto/frame-cover.png"
+          src="/assets/ornaments/lace-frame-oval-ivory.webp"
           alt=""
           fill
           aria-hidden="true"
-          priority={priority}
+          loading={loadingMode}
           sizes={sizes}
-          className="pointer-events-none object-contain drop-shadow-[0_14px_28px_rgba(6,14,10,0.58)]"
+          className="pointer-events-none object-contain drop-shadow-[0_12px_24px_rgba(23,39,29,0.22)]"
         />
       </div>
     );
