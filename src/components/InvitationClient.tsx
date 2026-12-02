@@ -177,7 +177,7 @@ function InvitationContent({
           <LoveStorySection />
           <EventSection />
           <HorizontalGallery />
-          <DresscodeSection />
+          {/* <DresscodeSection /> */}
           <ClosingSection guestName={guestName} />
         </main>
 

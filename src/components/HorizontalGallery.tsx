@@ -80,7 +80,7 @@ export function HorizontalGallery() {
         width={130}
         height={210}
         aria-hidden="true"
-        className="animate-sway-right pointer-events-none absolute -top-4 -right-5 z-0 w-28 opacity-55"
+        className="animate-sway-right pointer-events-none absolute top-2 -right-8 z-0 w-28 opacity-45"
       />
 
       <div className="relative z-10 px-6 text-center">
