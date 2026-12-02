@@ -5,27 +5,21 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { INVITATION_DATA, type LightboxSlide } from "@/lib/invitation-data";
-import { OvalLacePortrait } from "@/components/ui/OvalLacePortrait";
-import { usePhotoLightbox } from "@/components/PhotoLightboxProvider";
+import { INVITATION_DATA } from "@/lib/invitation-data";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const HERO_SLIDES: LightboxSlide[] = [
-  {
-    src: "/photos/couple-hero.webp",
-    alt: "Potret Nadia dan Arga di taman botani berkabut",
-    title: INVITATION_DATA.couple.shortNames,
-    description: `${INVITATION_DATA.dateDisplay} · ${INVITATION_DATA.venueShort}`,
-  },
-];
-
 export function ParallaxHero() {
-  const { openLightbox } = usePhotoLightbox();
   const heroRef = useRef<HTMLElement>(null);
-  const bgLayerRef = useRef<HTMLDivElement>(null);
-  const mistLayerRef = useRef<HTMLDivElement>(null);
-  const focalLayerRef = useRef<HTMLDivElement>(null);
+  const skyRef = useRef<HTMLDivElement>(null);
+  const mistRef = useRef<HTMLDivElement>(null);
+  const sanctuaryRef = useRef<HTMLDivElement>(null);
+  const treeLeftRef = useRef<HTMLDivElement>(null);
+  const treeRightRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
+  const hedgesRef = useRef<HTMLDivElement>(null);
+  const canopyLeftRef = useRef<HTMLDivElement>(null);
+  const canopyRightRef = useRef<HTMLDivElement>(null);
   const floraLeftRef = useRef<HTMLDivElement>(null);
   const floraRightRef = useRef<HTMLDivElement>(null);
 
@@ -38,18 +32,28 @@ export function ParallaxHero() {
         trigger: heroRef.current,
         start: "top top",
         end: "bottom top",
-        scrub: 0.65,
+        scrub: 0.55,
+        invalidateOnRefresh: true,
       };
 
       const layers: Array<[HTMLDivElement | null, gsap.TweenVars]> = [
-        [bgLayerRef.current, { yPercent: 18 }],
-        [mistLayerRef.current, { yPercent: 26 }],
-        [focalLayerRef.current, { yPercent: 8 }],
-        [floraLeftRef.current, { yPercent: -18, xPercent: -5 }],
-        [floraRightRef.current, { yPercent: -22, xPercent: 5 }],
+        [skyRef.current, { y: 175, scale: 1.05 }],
+        [mistRef.current, { y: 132 }],
+        [sanctuaryRef.current, { y: 88 }],
+        [treeLeftRef.current, { y: 52, x: -10 }],
+        [treeRightRef.current, { y: 58, x: 10 }],
+        [titleRef.current, { y: 36 }],
+        [hedgesRef.current, { y: -14 }],
+        [canopyLeftRef.current, { y: -40, x: -8 }],
+        [canopyRightRef.current, { y: -44, x: 8 }],
+        [floraLeftRef.current, { y: -50, x: -12 }],
+        [floraRightRef.current, { y: -54, x: 12 }],
       ];
+
       for (const [el, vars] of layers) {
-        if (el) gsap.to(el, { ...vars, ease: "none", scrollTrigger: trigger });
+        if (el) {
+          gsap.fromTo(el, { x: 0, y: 0 }, { ...vars, ease: "none", scrollTrigger: trigger });
+        }
       }
     },
     { scope: heroRef }
@@ -59,140 +63,201 @@ export function ParallaxHero() {
     <section
       ref={heroRef}
       aria-label="Pembuka undangan pernikahan Nadia dan Arga"
-      className="bv-velvet relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden px-5 pt-16 pb-24 text-center"
+      className="relative flex h-dvh min-h-[760px] w-full flex-col items-center justify-start overflow-hidden bg-[#08130D] text-center"
     >
-      {/* Layer 0: Misty Painted Valley + Pine Backdrop (slowest parallax) */}
+      {/* Plane 0: Far Misty Emerald Valley & Sky Clearing */}
       <div
-        ref={bgLayerRef}
+        ref={skyRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-y-12 inset-x-0 z-0 will-change-transform"
+        className="pointer-events-none absolute -top-16 -bottom-24 -inset-x-4 z-0 will-change-transform"
       >
         <Image
-          src="/assets/parallax/hero-misty-mountains.webp"
+          src="/assets/parallax/hero-sky-valley.webp"
           alt=""
           fill
-          priority
+          preload
           sizes="430px"
-          className="object-cover object-center opacity-55"
+          className="object-cover object-top"
         />
-        <Image
-          src="/assets/ref/katsudoto/bg-cv.png"
-          alt=""
-          fill
-          sizes="430px"
-          className="object-cover object-top opacity-45 mix-blend-screen"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#07110C]/70 via-[#0E1F16]/45 to-[#0B1912]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#08130D]/40 via-transparent to-[#08130D]/80" />
       </div>
 
-      {/* Top Hanging Botanical Accents */}
+      {/* Plane 1: Atmospheric Celadon Mist Veil */}
       <div
+        ref={mistRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -top-4 -left-4 z-15 w-28 opacity-85"
-      >
-        <Image
-          src="/assets/ref/katsudoto/Orn-16.png"
-          alt=""
-          width={409}
-          height={656}
-          className="animate-sway-left h-auto w-full drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]"
-        />
-      </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-2 -right-3 z-15 w-28 opacity-90"
-      >
-        <Image
-          src="/assets/ref/katsudoto/Orn-12.png"
-          alt=""
-          width={512}
-          height={636}
-          className="animate-sway-right h-auto w-full drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]"
-        />
-      </div>
-
-      {/* Layer 1: Atmospheric Mist Veil */}
-      <div
-        ref={mistLayerRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[52%] bg-gradient-to-t from-[#0B1912] via-[#0B1912]/72 to-transparent will-change-transform"
+        className="pointer-events-none absolute inset-x-0 top-[28%] z-[2] h-[40%] bg-[radial-gradient(ellipse_at_50%_45%,rgba(168,196,178,0.18)_0%,rgba(168,196,178,0.06)_50%,transparent_80%)] will-change-transform"
       />
 
-      {/* Layer 2: Baroque Gold Medallion + Calligraphic Titles */}
+      {/* Plane 2: Midground Botanical Conservatory & Garden Terrace */}
       <div
-        ref={focalLayerRef}
-        className="relative z-10 mx-auto flex w-full flex-col items-center will-change-transform"
+        ref={sanctuaryRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-6 bottom-[12%] z-[4] will-change-transform"
       >
-        <p className="font-cormorant text-[11px] tracking-[0.34em] uppercase text-[#C8A96A]">
+        <Image
+          src="/assets/parallax/hero-sanctuary-mid.webp"
+          alt=""
+          width={1000}
+          height={747}
+          loading="eager"
+          sizes="480px"
+          className="h-auto w-full object-contain drop-shadow-[0_14px_32px_rgba(4,10,7,0.45)]"
+        />
+      </div>
+
+      {/* Plane 3: Tall Framing Left & Right Emerald Trees */}
+      <div
+        ref={treeLeftRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[14%] -left-[16%] z-[6] w-[66%] will-change-transform"
+      >
+        <Image
+          src="/assets/parallax/hero-tree-left.webp"
+          alt=""
+          width={700}
+          height={1222}
+          loading="eager"
+          sizes="280px"
+          className="animate-sway-left h-auto w-full drop-shadow-[8px_12px_24px_rgba(4,10,7,0.55)]"
+        />
+      </div>
+
+      <div
+        ref={treeRightRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[12%] -right-[14%] z-[6] w-[62%] will-change-transform"
+      >
+        <Image
+          src="/assets/parallax/hero-tree-right.webp"
+          alt=""
+          width={518}
+          height={1307}
+          loading="eager"
+          sizes="280px"
+          className="animate-sway-right h-auto w-full drop-shadow-[-8px_12px_24px_rgba(4,10,7,0.55)]"
+        />
+      </div>
+
+      {/* Plane 4: Calligraphic Typography in Open Sky Clearing */}
+      <div
+        ref={titleRef}
+        className="relative z-[10] flex flex-col items-center px-6 pt-24 sm:pt-28 will-change-transform"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-x-24 -inset-y-12 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(10,24,17,0.34)_0%,rgba(10,24,17,0.12)_48%,transparent_72%)]"
+        />
+
+        <p className="font-cormorant text-[0.8125rem] font-medium tracking-[0.28em] uppercase text-[#DFC896] drop-shadow-[0_2px_8px_rgba(5,13,9,0.7)]">
           The Wedding Of
         </p>
 
-        <OvalLacePortrait
-          src="/photos/couple-hero.webp"
-          alt="Potret Nadia dan Arga di taman botani berkabut"
-          variant="baroque"
-          priority
-          sizes="260px"
-          className="mt-4 max-w-[245px]"
-          onClick={() => openLightbox(HERO_SLIDES, 0)}
-        />
-
-        <h1 className="font-exmouth mt-5 text-[3.4rem] leading-[0.9] text-[#F6EEDC] drop-shadow-[0_6px_18px_rgba(0,0,0,0.7)]">
-          {INVITATION_DATA.couple.brideShort}
-          <span className="font-instrument mx-2 text-3xl italic text-[#C8A96A]">&amp;</span>
-          {INVITATION_DATA.couple.groomShort}
+        <h1 className="font-exmouth mt-2 flex flex-col items-center text-[4.2rem] leading-[0.86] text-[#F6EEDC] drop-shadow-[0_4px_18px_rgba(5,13,9,0.72)]">
+          <span>{INVITATION_DATA.couple.brideShort}</span>
+          <span className="font-instrument my-1 text-[1.8rem] leading-none italic text-[#DFC896]">
+            &amp;
+          </span>
+          <span>{INVITATION_DATA.couple.groomShort}</span>
         </h1>
 
-        <p className="font-cormorant mt-3 text-xs font-semibold tracking-[0.26em] uppercase text-[#DFC896]">
-          {INVITATION_DATA.dateDisplay}
+        <p className="font-cormorant mt-3 text-[0.8125rem] font-semibold tracking-[0.22em] text-[#DFC896] tabular-nums drop-shadow-[0_2px_8px_rgba(5,13,9,0.75)]">
+          — {INVITATION_DATA.cover.dateCompact} —
         </p>
-        <p className="font-eb mt-1 text-[0.92rem] text-[#B9C4B0]">
+
+        <p className="font-eb mt-1 text-[0.875rem] text-[#DCE6D5]/95 drop-shadow-[0_2px_8px_rgba(5,13,9,0.75)]">
           {INVITATION_DATA.venueShort}
         </p>
       </div>
 
-      {/* Layer 3: Foreground Botanical Occlusion (outer GSAP parallax + inner CSS sway) */}
+      {/* Plane 5: Near-Midground Emerald Garden Hedges */}
+      <div
+        ref={hedgesRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-8 -bottom-12 z-[12] will-change-transform"
+      >
+        <Image
+          src="/assets/parallax/hero-emerald-hedges.webp"
+          alt=""
+          width={1080}
+          height={503}
+          loading="eager"
+          sizes="500px"
+          className="h-auto w-full object-cover drop-shadow-[0_-10px_24px_rgba(4,10,7,0.55)]"
+        />
+      </div>
+
+      {/* Plane 6A: Overhead Cascading Botanical Canopy */}
+      <div
+        ref={canopyLeftRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-5 -left-8 z-[16] w-[42%] will-change-transform"
+      >
+        <Image
+          src="/assets/parallax/hero-canopy-left.webp"
+          alt=""
+          width={520}
+          height={713}
+          loading="eager"
+          sizes="220px"
+          className="animate-goyang h-auto w-full drop-shadow-[0_12px_22px_rgba(4,10,7,0.5)]"
+        />
+      </div>
+
+      <div
+        ref={canopyRightRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-5 -right-8 z-[16] w-[42%] will-change-transform"
+      >
+        <Image
+          src="/assets/parallax/hero-canopy-right.webp"
+          alt=""
+          width={497}
+          height={768}
+          loading="eager"
+          sizes="220px"
+          className="animate-goyang h-auto w-full drop-shadow-[0_12px_22px_rgba(4,10,7,0.5)]"
+        />
+      </div>
+
+      {/* Plane 6B: Frontmost Grounded Calla Lilies & Garden Roses */}
       <div
         ref={floraLeftRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-8 -left-10 z-20 w-44 will-change-transform"
+        className="pointer-events-none absolute -bottom-20 -left-4 z-[20] w-[54%] will-change-transform"
       >
         <Image
-          src="/assets/ref/katsudoto/Orn-10.png"
+          src="/assets/parallax/hero-flora-left.webp"
           alt=""
-          width={408}
-          height={517}
-          className="animate-sway-left h-auto w-full drop-shadow-[0_16px_28px_rgba(4,10,7,0.65)]"
+          width={620}
+          height={615}
+          loading="eager"
+          sizes="260px"
+          className="animate-sway-left h-auto w-full drop-shadow-[0_14px_26px_rgba(4,10,7,0.65)]"
         />
       </div>
 
       <div
         ref={floraRightRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -bottom-8 z-20 w-44 will-change-transform"
+        className="pointer-events-none absolute -right-4 -bottom-20 z-[20] w-[54%] will-change-transform"
       >
         <Image
-          src="/assets/ref/katsudoto/Orn-11.png"
+          src="/assets/parallax/hero-flora-right.webp"
           alt=""
-          width={497}
-          height={519}
-          className="animate-sway-right h-auto w-full drop-shadow-[0_16px_28px_rgba(4,10,7,0.65)]"
+          width={620}
+          height={608}
+          loading="eager"
+          sizes="260px"
+          className="animate-sway-right h-auto w-full drop-shadow-[0_14px_26px_rgba(4,10,7,0.65)]"
         />
       </div>
 
-      {/* Bottom dark calla lily silhouette bridging center edge */}
+      {/* Static Base Ground Blend into OpeningQuoteSection */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-10 left-1/2 z-20 w-24 -translate-x-1/2 opacity-90"
-      >
-        <Image
-          src="/assets/ref/katsudoto/Orn-15.png"
-          alt=""
-          width={388}
-          height={492}
-          className="animate-sway-center h-auto w-full drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)]"
-        />
-      </div>
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[22] h-20 bg-gradient-to-t from-[#08130D] via-[#08130D]/72 to-transparent"
+      />
     </section>
   );
 }

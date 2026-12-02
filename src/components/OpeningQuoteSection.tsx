@@ -5,7 +5,7 @@ import { LaceDivider } from "@/components/ui/LaceDivider";
 
 export function OpeningQuoteSection() {
   return (
-    <BotanicalSection variant="velvet" bottomLace className="py-14 text-center">
+    <BotanicalSection variant="velvet" topFade bottomLace className="py-14 text-center">
       {/* Subtle dark emerald flora corners matching burgundy-vintage palette */}
       <Image
         src="/assets/ref/owlink/7eb65bf0-d8d5-11f1-b610-6fa5a6b0bfa3.png"
