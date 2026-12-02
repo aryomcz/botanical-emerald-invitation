@@ -329,7 +329,7 @@ export function LoveStorySection() {
       </div>
 
       {/* Bottom Scroll Progress Cue */}
-      <footer className="relative z-10 px-12 pt-2 text-center sm:px-4">
+      <footer className="relative z-10 px-12 pt-2 text-center sm:px-4 sm:hidden">
         <MotionReveal preset="fade" delay={0.32} duration={0.7}>
           <p className="font-cormorant text-[11px] leading-snug tracking-[0.18em] uppercase text-[#C8A96A]/90">
             {activeIndex + 1} / {chapters.length} &bull; Gulir halaman atau klik foto
