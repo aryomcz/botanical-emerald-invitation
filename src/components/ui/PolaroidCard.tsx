@@ -23,9 +23,10 @@ export function PolaroidCard({
   className = "",
   onClick,
 }: PolaroidCardProps) {
-  const paddingClass = compact ? "p-2 pb-4" : "p-2.5 pb-6";
+  const paddingClass = compact ? "p-2 pb-3.5" : "p-2.5 pb-6";
   const aspectClass = compact ? "aspect-[4/5]" : "aspect-[3/4]";
-  const captionClass = compact ? "mt-2 text-xl" : "mt-2.5 text-2xl";
+  const captionClass = compact ? "mt-1.5 text-[1.15rem]" : "mt-2.5 text-2xl";
+  const loadingMode = priority ? "eager" : "lazy";
 
   const innerContent = (
     <>
@@ -34,7 +35,7 @@ export function PolaroidCard({
           src={src}
           alt={alt}
           fill
-          priority={priority}
+          loading={loadingMode}
           sizes={sizes}
           className={`object-cover object-[50%_22%] ${
             onClick ? "transition-transform duration-300 group-hover:scale-[1.03]" : ""
@@ -60,7 +61,7 @@ export function PolaroidCard({
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute right-2 z-20 rotate-[8deg] ${
-            compact ? "-top-7 h-20 w-16" : "-top-9 h-24 w-20"
+            compact ? "-top-5 h-16 w-14" : "-top-9 h-24 w-20"
           }`}
         >
           <Image

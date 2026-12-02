@@ -60,7 +60,7 @@ export function HorizontalGallery() {
       ref={sectionRef}
       id="galeri"
       aria-label="Galeri potret kebersamaan"
-      className="bv-velvet-deep relative flex h-dvh w-full flex-col justify-between overflow-hidden py-14 sm:py-16"
+      className="bv-velvet-deep relative flex h-lvh w-full flex-col justify-between overflow-hidden py-14 sm:py-16"
     >
       {/* Velvet theater curtain texture */}
       <div className="pointer-events-none absolute inset-0 opacity-22 mix-blend-soft-light">
