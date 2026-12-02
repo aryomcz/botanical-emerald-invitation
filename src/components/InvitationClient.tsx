@@ -118,16 +118,20 @@ function EditorialSidePanel({
 function InvitationContent({
   guestName,
   isOpened,
+  isHeroRevealed,
   isPlaying,
   startAudio,
   toggleAudio,
+  onRevealStart,
   onOpened,
 }: {
   guestName: string;
   isOpened: boolean;
+  isHeroRevealed: boolean;
   isPlaying: boolean;
   startAudio: () => void;
   toggleAudio: () => void;
+  onRevealStart: () => void;
   onOpened: () => void;
 }) {
   const { openLightbox } = usePhotoLightbox();
@@ -135,7 +139,14 @@ function InvitationContent({
 
   return (
     <>
-      {!isOpened ? <EnvelopeCover guestName={guestName} onStartAudio={startAudio} onOpened={onOpened} /> : null}
+      {!isOpened ? (
+        <EnvelopeCover
+          guestName={guestName}
+          onStartAudio={startAudio}
+          onRevealStart={onRevealStart}
+          onOpened={onOpened}
+        />
+      ) : null}
 
       <div className="min-h-dvh w-full bg-[#07110C] overflow-x-clip lg:grid lg:grid-cols-[minmax(0,1fr)_430px_minmax(0,1fr)]">
         <EditorialSidePanel
@@ -160,7 +171,7 @@ function InvitationContent({
         />
 
         <main className="relative mx-auto w-full max-w-[430px] overflow-x-clip bg-[#0B1912] shadow-[0_0_95px_rgba(0,0,0,0.92)] lg:border-x lg:border-[#C8A96A]/22">
-          <ParallaxHero />
+          <ParallaxHero ready={isHeroRevealed} />
           <OpeningQuoteSection />
           <BrideGroomSection />
           <LoveStorySection />
@@ -200,6 +211,7 @@ function InvitationContent({
 
 export function InvitationClient({ guestName }: InvitationClientProps) {
   const [isOpened, setIsOpened] = useState(false);
+  const [isHeroRevealed, setIsHeroRevealed] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -226,10 +238,15 @@ export function InvitationClient({ guestName }: InvitationClientProps) {
         <InvitationContent
           guestName={guestName}
           isOpened={isOpened}
+          isHeroRevealed={isHeroRevealed}
           isPlaying={isPlaying}
           startAudio={playAudio}
           toggleAudio={toggleAudio}
-          onOpened={() => setIsOpened(true)}
+          onRevealStart={() => setIsHeroRevealed(true)}
+          onOpened={() => {
+            setIsHeroRevealed(true);
+            setIsOpened(true);
+          }}
         />
       </PhotoLightboxProvider>
     </SmoothScrollProvider>

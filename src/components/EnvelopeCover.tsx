@@ -13,6 +13,7 @@ gsap.registerPlugin(useGSAP);
 interface EnvelopeCoverProps {
   guestName: string;
   onStartAudio: () => void;
+  onRevealStart?: () => void;
   onOpened: () => void;
 }
 
@@ -49,6 +50,7 @@ const ICON_BTN_CLASS =
 export function EnvelopeCover({
   guestName,
   onStartAudio,
+  onRevealStart,
   onOpened,
 }: EnvelopeCoverProps) {
   const { openLightbox } = usePhotoLightbox();
@@ -188,6 +190,7 @@ export function EnvelopeCover({
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced || !overlayRef.current) {
+      onRevealStart?.();
       onOpened();
       return;
     }
@@ -196,6 +199,7 @@ export function EnvelopeCover({
     setIsPhotoExpanded(true);
 
     const tl = gsap.timeline({ onComplete: onOpened });
+    tl.call(() => onRevealStart?.(), [], 0.92);
     const exitSteps: Array<[HTMLElement | null, gsap.TweenVars, number]> = [
       [sealRef.current, { scale: 1.24, rotation: 16, opacity: 0, duration: 0.42, ease: "power2.out" }, 0],
       [polaroidRef.current, { x: 0, y: -76, scale: 1, rotation: 0, duration: 0.55, ease: "power2.out" }, 0.04],
