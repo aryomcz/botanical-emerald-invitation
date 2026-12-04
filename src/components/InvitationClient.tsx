@@ -73,7 +73,7 @@ function EditorialSidePanel({
   return (
     <aside
       aria-label={`Profil ${fullName}`}
-      className={`bv-velvet-deep sticky top-0 hidden h-dvh flex-col items-center justify-between overflow-hidden ${borderClass} border-[#C8A96A]/15 px-8 py-12 lg:flex`}
+      className={`bv-velvet-deep sticky top-0 hidden h-dvh flex-col items-center justify-between overflow-hidden ${borderClass} border-[#C8A96A]/15 px-6 py-9 xl:px-8 xl:py-11 lg:flex`}
     >
       <div className="pointer-events-none absolute inset-0 opacity-25 mix-blend-soft-light">
         <Image src={bgSrc} alt="" fill sizes="(min-width: 1024px) 33vw, 1px" className="object-cover" />
@@ -82,8 +82,8 @@ function EditorialSidePanel({
       <Image src={floralSrc} alt="" width={165} height={360} aria-hidden="true" className={floralClass} />
 
       <div className="relative z-10 text-center">
-        <p className="font-cormorant text-[11px] tracking-[0.34em] uppercase text-[#C8A96A]">{topLabel}</p>
-        <p className={`font-instrument mt-1 max-w-[260px] text-lg text-[#F6EEDC]/90 ${topTitleItalic ? "italic" : "tracking-wider"}`}>
+        <p className="font-cormorant text-[0.8125rem] font-semibold tracking-[0.18em] uppercase text-[#DFC896] min-[1400px]:tracking-[0.26em]">{topLabel}</p>
+        <p className={`font-instrument mt-1.5 max-w-[290px] text-[1.45rem] leading-snug text-[#F6EEDC] ${topTitleItalic ? "italic" : "tracking-wide tabular-nums"}`}>
           {topTitle}
         </p>
       </div>
@@ -93,7 +93,7 @@ function EditorialSidePanel({
           type="button"
           onClick={() => onOpenPhoto(slideIndex)}
           aria-label={`Perbesar foto ${fullName}`}
-          className="group relative mb-5 h-60 w-44 cursor-zoom-in overflow-hidden rounded-t-full border border-[#C8A96A]/55 p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFC896]"
+          className="group relative mb-4 h-60 w-44 cursor-zoom-in overflow-hidden rounded-t-full border border-[#C8A96A]/55 p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFC896]"
         >
           <div className="relative h-full w-full overflow-hidden rounded-t-full">
             <Image
@@ -105,9 +105,9 @@ function EditorialSidePanel({
             />
           </div>
         </button>
-        <span className="font-cormorant text-[11px] tracking-[0.28em] uppercase text-[#C8A96A]">{roleLabel}</span>
-        <p className="font-exmouth mt-1 text-5xl leading-none text-[#F6EEDC]">{shortName}</p>
-        <p className="font-cormorant mt-2 text-sm tracking-wide text-[#B9C4B0]">{fullName}</p>
+        <span className="font-cormorant text-[0.8125rem] font-semibold tracking-[0.26em] uppercase text-[#DFC896]">{roleLabel}</span>
+        <p className="font-exmouth mt-1.5 text-[3.5rem] leading-none text-[#F6EEDC]">{shortName}</p>
+        <p className="font-cormorant mt-2 text-[1.125rem] font-medium tracking-wide text-[#E6EDE2]">{fullName}</p>
       </div>
 
       <div className="relative z-10 flex flex-col items-center gap-1.5 text-center">{footerSlot}</div>
@@ -165,7 +165,7 @@ function InvitationContent({
           footerSlot={
             <>
               <Image src="/assets/ref/katsudoto/Orn-03.png" alt="" width={48} height={24} aria-hidden="true" className="opacity-70" />
-              <p className="font-cormorant max-w-[240px] text-xs leading-relaxed text-[#B9C4B0]/85">{INVITATION_DATA.venueShort}</p>
+              <p className="font-cormorant max-w-[280px] text-[1rem] font-medium leading-relaxed text-[#E4ECE0]">{INVITATION_DATA.venueShort}</p>
             </>
           }
         />
@@ -185,7 +185,7 @@ function InvitationContent({
           side="right"
           bgSrc="/assets/ref/katsudoto/bg-pp.png"
           floralSrc="/assets/ref/katsudoto/Orn-12.png"
-          floralClass="animate-sway-right pointer-events-none absolute -top-6 -right-4 h-auto w-36 opacity-65"
+          floralClass="animate-sway-right pointer-events-none absolute -top-6 -right-8 h-auto w-28 opacity-65 min-[1400px]:-right-4 min-[1400px]:w-36"
           topLabel="Kepada Yth. Tamu Undangan"
           topTitle={guestName}
           topTitleItalic
@@ -197,8 +197,8 @@ function InvitationContent({
           onOpenPhoto={handleOpenSidePhoto}
           footerSlot={
             <>
-              <p className="font-cormorant text-xs tracking-[0.22em] uppercase text-[#C8A96A]/90">12 Desember 2026</p>
-              <p className="font-eb text-xs text-[#B9C4B0]/80">Akad 08.30 WIB &bull; Resepsi 11.30 WIB</p>
+              <p className="font-cormorant text-[0.9375rem] font-semibold tracking-[0.18em] uppercase text-[#DFC896] tabular-nums">12 Desember 2026</p>
+              <p className="font-eb text-[0.9375rem] leading-snug text-[#E4ECE0] tabular-nums">Akad 08.30 WIB &bull; Resepsi 11.30 WIB</p>
             </>
           }
         />
