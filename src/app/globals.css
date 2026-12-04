@@ -236,6 +236,41 @@ html {
   transform-origin: top center;
 }
 
+/* Custom botanical emerald & antique gold scrollbar */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+  background: #07110c;
+  border-left: 1px solid rgba(200, 169, 106, 0.16);
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dfc896 0%, #c8a96a 100%);
+  border: 2px solid #07110c;
+  border-radius: 9999px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #e2c896 0%, #c8a96a 100%);
+}
+
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar-corner,
+::-webkit-scrollbar-corner {
+  background: #07110c;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-vinyl-spin,
   .animate-sway-left,

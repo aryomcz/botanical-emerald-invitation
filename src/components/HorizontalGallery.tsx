@@ -94,7 +94,7 @@ export function HorizontalGallery() {
       </div>
 
       {/* Generous vertical breathing room so rotated Polaroids & orchids never clip */}
-      <div className="relative z-10 flex flex-1 items-center overflow-x-hidden overflow-y-visible py-10">
+      <div className="relative z-10 flex min-h-0 flex-1 items-center overflow-x-clip overflow-y-visible py-4 sm:py-6">
         <div
           ref={trackRef}
           className="flex w-max items-center gap-6 px-8 will-change-transform"
