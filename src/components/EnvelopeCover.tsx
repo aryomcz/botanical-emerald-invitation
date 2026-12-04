@@ -55,7 +55,11 @@ export function EnvelopeCover({
 }: EnvelopeCoverProps) {
   const { openLightbox } = usePhotoLightbox();
   const overlayRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const footerRef = useRef<HTMLElement>(null);
   const assemblyRef = useRef<HTMLDivElement>(null);
+  const backPocketRef = useRef<HTMLImageElement>(null);
+  const frontPocketRef = useRef<HTMLImageElement>(null);
   const polaroidRef = useRef<HTMLDivElement>(null);
   const photoInnerRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
@@ -65,6 +69,7 @@ export function EnvelopeCover({
   const rightFloraRef = useRef<HTMLDivElement>(null);
   const frontClusterRef = useRef<HTMLDivElement>(null);
   const sealRef = useRef<HTMLButtonElement>(null);
+  const introTlRef = useRef<gsap.core.Timeline | null>(null);
 
   const isExpandedRef = useRef(false);
   const isCardHoveredRef = useRef(false);
@@ -110,31 +115,85 @@ export function EnvelopeCover({
     });
   }
 
+  function settleIntroTimeline() {
+    introTlRef.current?.progress(1).kill();
+    introTlRef.current = null;
+  }
+
   useGSAP(
     () => {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       applyPose(false, false);
       if (reduced) return;
 
-      if (polaroidRef.current) {
-        gsap.fromTo(
+      const tl = gsap.timeline({ defaults: { ease: "power3.out", overwrite: "auto" } });
+      introTlRef.current = tl;
+
+      const entranceSteps: Array<[HTMLElement | null, gsap.TweenVars, gsap.TweenVars, number]> = [
+        [headerRef.current, { autoAlpha: 0, y: -14 }, { autoAlpha: 1, y: 0, duration: 0.65 }, 0.04],
+        [backPocketRef.current, { autoAlpha: 0, y: 18, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.65 }, 0.1],
+        [frontPocketRef.current, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.18],
+        [
+          centerFloraRef.current,
+          { autoAlpha: 0, y: 20, scale: 0.9, rotation: -3 },
+          { ...POSE_TARGETS.idle.centerFlora, autoAlpha: 1, duration: 0.7 },
+          0.24,
+        ],
+        [
+          leftFloraRef.current,
+          { autoAlpha: 0, x: 14, y: 18, scale: 0.88, rotation: 6 },
+          { ...POSE_TARGETS.idle.leftFlora, autoAlpha: 1, duration: 0.68 },
+          0.3,
+        ],
+        [
+          rightFloraRef.current,
+          { autoAlpha: 0, x: -14, y: 18, scale: 0.88, rotation: -6 },
+          { ...POSE_TARGETS.idle.rightFlora, autoAlpha: 1, duration: 0.68 },
+          0.34,
+        ],
+        [
           polaroidRef.current,
-          { x: 0, y: -22, scale: 0.9, rotation: 0 },
-          { ...POSE_TARGETS.idle.polaroid, duration: 0.95, delay: 0.14, ease: "power3.out", overwrite: "auto" }
-        );
-      }
-      if (hintRef.current) {
-        gsap.fromTo(
-          hintRef.current,
-          { autoAlpha: 0, y: 6 },
-          { autoAlpha: 1, y: 0, duration: 0.5, delay: 0.72, ease: "power2.out", overwrite: "auto" }
-        );
+          {
+            autoAlpha: 0,
+            x: POSE_TARGETS.idle.polaroid.x,
+            y: POSE_TARGETS.idle.polaroid.y + 16,
+            scale: 0.71,
+            rotation: POSE_TARGETS.idle.polaroid.rotation,
+          },
+          { ...POSE_TARGETS.idle.polaroid, autoAlpha: 1, duration: 0.7 },
+          0.38,
+        ],
+        [
+          cardRef.current,
+          { autoAlpha: 0, y: 20, rotation: 3 },
+          { ...POSE_TARGETS.idle.card, autoAlpha: 1, duration: 0.65 },
+          0.46,
+        ],
+        [footerRef.current, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.65 }, 0.5],
+        [
+          frontClusterRef.current,
+          { autoAlpha: 0, y: 12, scale: 0.92 },
+          { ...POSE_TARGETS.idle.frontCluster, autoAlpha: 1, duration: 0.6 },
+          0.54,
+        ],
+        [
+          sealRef.current,
+          { autoAlpha: 0, scale: 0.76, rotation: -12 },
+          { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.56, ease: "back.out(1.4)", clearProps: "transform" },
+          0.6,
+        ],
+        [hintRef.current, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.78],
+      ];
+
+      for (const [el, fromVars, toVars, at] of entranceSteps) {
+        if (el) tl.fromTo(el, fromVars, toVars, at);
       }
     },
     { scope: overlayRef }
   );
 
   function toggleExpand(expand: boolean) {
+    settleIntroTimeline();
     isExpandedRef.current = expand;
     setIsPhotoExpanded(expand);
     applyPose(expand, true);
@@ -183,6 +242,7 @@ export function EnvelopeCover({
 
   function handleOpenInvitation() {
     if (isOpening) return;
+    settleIntroTimeline();
     setIsOpening(true);
     onStartAudio();
 
@@ -231,7 +291,7 @@ export function EnvelopeCover({
 
         <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[28px] border border-[#C8A96A]/22" />
 
-        <header className="relative z-10 flex flex-col items-center pt-1 text-center">
+        <header ref={headerRef} className="relative z-10 flex flex-col items-center pt-1 text-center">
           <p className="font-cormorant text-[11px] tracking-[0.34em] uppercase text-[#C8A96A]">The Wedding Of</p>
           <h1 className="font-exmouth mt-1 text-[3.25rem] leading-[0.95] text-[#F6EEDC] drop-shadow-[0_6px_18px_rgba(0,0,0,0.55)]">
             {INVITATION_DATA.couple.brideShort}
@@ -248,6 +308,7 @@ export function EnvelopeCover({
           <div className="relative aspect-[600/632] w-full">
             {/* Layer 1 (z-10): Back Emerald Velvet Flap with Engraved Botanical Liner */}
             <Image
+              ref={backPocketRef}
               src="/assets/ornaments/pocket-emerald-back.webp"
               alt=""
               width={600}
@@ -303,7 +364,7 @@ export function EnvelopeCover({
               ref={polaroidRef}
               onMouseEnter={() => hoverSlot(polaroidRef.current, "polaroid", true, { y: -7, rotation: isExpandedRef.current ? 0 : 1.5 })}
               onMouseLeave={() => hoverSlot(polaroidRef.current, "polaroid", false, { rotation: 0 })}
-              className="absolute top-[4%] left-[16%] z-20 w-[68%] bg-[#FBF7EE] p-2.5 pb-6 shadow-[0_24px_48px_rgba(0,0,0,0.68)] ring-1 ring-[#C8A96A]/45 will-change-transform"
+              className="absolute top-[4%] left-[16%] z-20 w-[68%] [transform:translate(-40px,6px)_scale(0.74)_rotate(-8.5deg)] bg-[#FBF7EE] p-2.5 pb-6 shadow-[0_24px_48px_rgba(0,0,0,0.68)] ring-1 ring-[#C8A96A]/45 will-change-transform"
             >
               <button
                 type="button"
@@ -357,6 +418,7 @@ export function EnvelopeCover({
 
             {/* Layer 5 (z-30): Full-Width Velvet Emerald Front Pocket */}
             <Image
+              ref={frontPocketRef}
               src="/assets/ornaments/pocket-emerald-front.webp"
               alt=""
               width={600}
@@ -390,7 +452,7 @@ export function EnvelopeCover({
           </div>
         </div>
 
-        <footer className="relative z-20 flex w-full flex-col items-center gap-2.5 pb-1 text-center">
+        <footer ref={footerRef} className="relative z-20 flex w-full flex-col items-center gap-2.5 pb-1 text-center">
           <div className="mb-0.5 flex flex-col items-center">
             <p className="font-cormorant text-[10px] tracking-[0.26em] uppercase text-[#B9C4B0]">Kepada Yth. Bapak/Ibu/Saudara/i</p>
             <p className="font-instrument mt-0.5 max-w-[300px] text-[1.4rem] leading-tight italic text-[#F6EEDC]">{guestName}</p>
