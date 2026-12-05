@@ -26,21 +26,21 @@ function getTimeLeft(targetIso: string): CountdownState {
   };
 }
 
-export function EventSection() {
+function CountdownUnits({ targetIso }: { targetIso: string }) {
   const [timeLeft, setTimeLeft] = useState<CountdownState | null>(null);
 
   useEffect(() => {
     const initialTick = window.setTimeout(() => {
-      setTimeLeft(getTimeLeft(INVITATION_DATA.dateISO));
+      setTimeLeft(getTimeLeft(targetIso));
     }, 0);
     const timer = window.setInterval(() => {
-      setTimeLeft(getTimeLeft(INVITATION_DATA.dateISO));
+      setTimeLeft(getTimeLeft(targetIso));
     }, 1000);
     return () => {
       window.clearTimeout(initialTick);
       window.clearInterval(timer);
     };
-  }, []);
+  }, [targetIso]);
 
   const units = [
     { label: "Hari", value: timeLeft ? String(timeLeft.days).padStart(2, "0") : "--" },
@@ -49,16 +49,33 @@ export function EventSection() {
     { label: "Detik", value: timeLeft ? String(timeLeft.seconds).padStart(2, "0") : "--" },
   ];
 
+  return (
+    <div className="mx-auto mt-5 grid max-w-[184px] grid-cols-2 gap-x-6 gap-y-4">
+      {units.map((u) => (
+        <div key={u.label} className="text-center">
+          <p className="font-instrument text-[2.35rem] leading-none tabular-nums text-[#17271D]">
+            {u.value}
+          </p>
+          <p className="font-cormorant mt-1 text-[0.875rem] font-semibold tracking-[0.08em] text-[#5C4724]">
+            {u.label}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function EventSection() {
   const googleCalendarUrl = buildGoogleCalendarUrl();
 
   return (
-    <BotanicalSection id="acara" variant="velvet" className="py-16 pb-20">
+    <BotanicalSection id="acara" variant="velvet" topFade bottomFade className="py-16 pb-24">
       {/* Top-Left Section Botanical Corner */}
-      <div aria-hidden="true" className="pointer-events-none absolute -top-3 -left-6 z-[2] w-28">
+      <div aria-hidden="true" className="pointer-events-none absolute top-2 -left-6 z-[2] w-28">
         <MotionReveal preset="fade-down" delay={0.04} duration={0.8} distance={20}>
           <div className="relative">
             <Image
-              src="/assets/ref/katsudoto/Orn-20.png"
+              src="/assets/florals/amaranthus-hanging-green.webp"
               alt=""
               width={564}
               height={848}
@@ -66,24 +83,24 @@ export function EventSection() {
               className="animate-goyang h-auto w-20 opacity-45"
             />
             <Image
-              src="/assets/ref/katsudoto/Orn-16.png"
+              src="/assets/florals/gypsophila-spray-white.webp"
               alt=""
               width={409}
               height={656}
               sizes="80px"
-              className="animate-sway-left absolute -top-33 left-22 rotate-180 h-auto w-20 opacity-65"
+              className="animate-sway-left absolute top-2 left-8 rotate-180 h-auto w-20 opacity-65"
             />
           </div>
         </MotionReveal>
       </div>
 
       {/* Top-Right Section Botanical Corner */}
-      <div aria-hidden="true" className="pointer-events-none absolute -top-3 -right-6 z-[2] w-28">
+      <div aria-hidden="true" className="pointer-events-none absolute top-2 -right-6 z-[2] w-28">
         <MotionReveal preset="fade-down" delay={0.04} duration={0.8} distance={20}>
           <div className="relative">
             <div className="ml-auto w-20 -scale-x-100">
               <Image
-                src="/assets/ref/katsudoto/Orn-20.png"
+                src="/assets/florals/amaranthus-hanging-green.webp"
                 alt=""
                 width={564}
                 height={848}
@@ -92,7 +109,7 @@ export function EventSection() {
               />
             </div>
             <Image
-              src="/assets/ref/katsudoto/Orn-12.png"
+              src="/assets/florals/orchid-cascade-white.webp"
               alt=""
               width={512}
               height={636}
@@ -104,11 +121,11 @@ export function EventSection() {
       </div>
 
       {/* Bottom-Left Section Botanical Corner */}
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-3 -left-6 z-[2] w-32">
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-5 -left-6 z-[2] w-32">
         <MotionReveal preset="fade-up" delay={0.1} duration={0.8} distance={20}>
           <div className="relative">
             <Image
-              src="/assets/ref/owlink/7e77f360-d8d5-11f1-b610-6fa5a6b0bfa3.png"
+              src="/assets/florals/rose-bud-emerald.webp"
               alt=""
               width={180}
               height={196}
@@ -116,7 +133,7 @@ export function EventSection() {
               className="animate-sway-left h-auto w-24 opacity-50"
             />
             <Image
-              src="/assets/ref/katsudoto/Orn-14.png"
+              src="/assets/florals/orchid-cluster-ivory.webp"
               alt=""
               width={360}
               height={360}
@@ -128,12 +145,12 @@ export function EventSection() {
       </div>
 
       {/* Bottom-Right Section Botanical Corner */}
-      <div aria-hidden="true" className="pointer-events-none absolute -right-6 -bottom-3 z-[2] w-32">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-6 bottom-5 z-[2] w-32">
         <MotionReveal preset="fade-up" delay={0.1} duration={0.8} distance={20}>
           <div className="relative">
             <div className="ml-auto w-24 -scale-x-100">
               <Image
-                src="/assets/ref/owlink/7e77f360-d8d5-11f1-b610-6fa5a6b0bfa3.png"
+                src="/assets/florals/rose-bud-emerald.webp"
                 alt=""
                 width={180}
                 height={196}
@@ -143,7 +160,7 @@ export function EventSection() {
             </div>
             <div className="absolute right-2 -bottom-1 w-16 -scale-x-100">
               <Image
-                src="/assets/ref/katsudoto/Orn-14.png"
+                src="/assets/florals/orchid-cluster-ivory.webp"
                 alt=""
                 width={360}
                 height={360}
@@ -155,9 +172,15 @@ export function EventSection() {
         </MotionReveal>
       </div>
 
-      {/* Section Header */}
+      {/* Section Header with Story Thread Bridge */}
       <div className="relative z-10 text-center">
         <MotionReveal preset="fade-up" delay={0.06} duration={0.8} distance={18}>
+          <div className="mb-4 flex flex-col items-center gap-2.5">
+            <span aria-hidden="true" className="h-8 w-px bg-gradient-to-b from-transparent to-[#C8A96A]/65" />
+            <p className="font-cormorant text-[0.9rem] italic text-[#B9C4B0]">
+              Muara dari setiap langkah dan doa kami
+            </p>
+          </div>
           <p className="font-cormorant text-[11px] font-semibold tracking-[0.3em] uppercase text-[#C8A96A]">
             Save Our Date
           </p>
@@ -193,7 +216,7 @@ export function EventSection() {
               <MotionReveal preset="fade-left" delay={0.2} duration={0.85} distance={20} className="relative h-full w-full">
                 <div className="absolute top-6 left-1 w-20 rotate-[6deg]">
                   <Image
-                    src="/assets/ref/katsudoto/Orn-21.png"
+                    src="/assets/florals/larkspur-stem-white.webp"
                     alt=""
                     width={620}
                     height={928}
@@ -203,7 +226,7 @@ export function EventSection() {
                 </div>
                 <div className="absolute bottom-8 left-0 w-20 rotate-[8deg]">
                   <Image
-                    src="/assets/ref/katsudoto/Orn-22.png"
+                    src="/assets/florals/calla-leaf-bouquet.webp"
                     alt=""
                     width={364}
                     height={676}
@@ -212,7 +235,7 @@ export function EventSection() {
                   />
                 </div>
                 <Image
-                  src="/assets/ref/katsudoto/Orn-18.png"
+                  src="/assets/florals/dahlia-cluster-ivory.webp"
                   alt=""
                   width={696}
                   height={328}
@@ -227,7 +250,7 @@ export function EventSection() {
               <MotionReveal preset="fade-right" delay={0.2} duration={0.85} distance={20} className="relative h-full w-full">
                 <div className="absolute top-6 right-1 w-20 -scale-x-100 -rotate-[6deg]">
                   <Image
-                    src="/assets/ref/katsudoto/Orn-21.png"
+                    src="/assets/florals/larkspur-stem-white.webp"
                     alt=""
                     width={620}
                     height={928}
@@ -237,7 +260,7 @@ export function EventSection() {
                 </div>
                 <div className="absolute right-0 bottom-8 w-20 -scale-x-100 -rotate-[8deg]">
                   <Image
-                    src="/assets/ref/katsudoto/Orn-22.png"
+                    src="/assets/florals/calla-leaf-bouquet.webp"
                     alt=""
                     width={364}
                     height={676}
@@ -247,7 +270,7 @@ export function EventSection() {
                 </div>
                 <div className="absolute -right-4 -bottom-4 w-32 -scale-x-100">
                   <Image
-                    src="/assets/ref/katsudoto/Orn-18.png"
+                    src="/assets/florals/dahlia-cluster-ivory.webp"
                     alt=""
                     width={696}
                     height={328}
@@ -264,18 +287,7 @@ export function EventSection() {
                 Hari Yang Ditunggu
               </h3>
 
-              <div className="mx-auto mt-5 grid max-w-[184px] grid-cols-2 gap-x-6 gap-y-4">
-                {units.map((u) => (
-                  <div key={u.label} className="text-center">
-                    <p className="font-instrument text-[2.35rem] leading-none tabular-nums text-[#17271D]">
-                      {u.value}
-                    </p>
-                    <p className="font-cormorant mt-1 text-[0.875rem] font-semibold tracking-[0.08em] text-[#5C4724]">
-                      {u.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <CountdownUnits targetIso={INVITATION_DATA.dateISO} />
 
               <div className="mx-auto mt-6 max-w-[232px]">
                 <ActionButton
@@ -304,8 +316,7 @@ export function EventSection() {
               style={{
                 borderStyle: "solid",
                 borderWidth: "20px",
-                borderImageSource:
-                  'url("/assets/ref/owlink/a0be78f0-a747-11f1-9c5a-bb60aecbb6e7.png")',
+                borderImageSource: 'url("/assets/ornaments/lace-border-frame.webp")',
                 borderImageSlice: "96 96 96 96",
                 borderImageRepeat: "round",
               }}
@@ -317,10 +328,7 @@ export function EventSection() {
                 className="pointer-events-none absolute inset-2.5 rounded-[6px] border border-[#C8A96A]/45"
               />
 
-              <LaceDivider
-                variant="filigree"
-                className="mt-0 mb-5 [&_img]:brightness-[0.48] [&_img]:sepia"
-              />
+              <LaceDivider variant="filigree" tone="dark" className="mt-0 mb-5" />
 
               <div className="relative z-10 space-y-8">
                 {INVITATION_DATA.events.map((ev, index) => (
@@ -350,7 +358,7 @@ export function EventSection() {
 
               {/* Vintage Gold-Framed Embedded Location Map + Primary CTA */}
               <MotionReveal preset="fade-up" delay={0.12} duration={0.75} distance={16}>
-                <div className="relative z-10 mt-8 overflow-hidden rounded-md border border-[#C8A96A]/65 bg-[#12261D]/8 p-1.5 shadow-inner">
+                <div className="relative z-10 mt-8 overflow-hidden rounded-md border border-[#C8A96A]/65 bg-[#12261D]/8 p-1.5">
                   <div className="flex items-center justify-between px-2 py-1.5 text-left">
                     <span className="font-cormorant text-[11px] font-bold tracking-[0.2em] uppercase text-[#6D5A35]">
                       Peta Lokasi Acara
@@ -390,7 +398,7 @@ export function EventSection() {
         <MotionReveal preset="fade-up" delay={0.1} duration={0.75} distance={14}>
           <div aria-hidden="true" className="pointer-events-none relative mx-auto -mt-2 h-16 w-44 opacity-90">
             <Image
-              src="/assets/ref/katsudoto/Orn-18.png"
+              src="/assets/florals/dahlia-cluster-ivory.webp"
               alt=""
               fill
               sizes="176px"

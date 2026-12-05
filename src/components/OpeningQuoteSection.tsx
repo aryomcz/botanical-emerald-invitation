@@ -6,12 +6,12 @@ import { MotionReveal } from "@/components/ui/MotionReveal";
 
 export function OpeningQuoteSection() {
   return (
-    <BotanicalSection variant="velvet" topFade bottomLace className="py-14 text-center">
-      {/* Subtle dark emerald flora corners matching burgundy-vintage palette */}
+    <BotanicalSection variant="velvet" topFade bottomLace className="py-14 pb-16 text-center">
+      {/* Subtle dark emerald flora corners */}
       <div className="pointer-events-none absolute top-4 -left-4 w-24">
         <MotionReveal preset="fade-down" delay={0.04} duration={0.8} distance={18}>
           <Image
-            src="/assets/ref/owlink/7eb65bf0-d8d5-11f1-b610-6fa5a6b0bfa3.png"
+            src="/assets/florals/peony-cluster-emerald.webp"
             alt=""
             width={120}
             height={104}
@@ -23,7 +23,7 @@ export function OpeningQuoteSection() {
       <div className="pointer-events-none absolute -right-4 bottom-8 w-24">
         <MotionReveal preset="fade-up" delay={0.08} duration={0.8} distance={18}>
           <Image
-            src="/assets/ref/owlink/7e77f360-d8d5-11f1-b610-6fa5a6b0bfa3.png"
+            src="/assets/florals/rose-bud-emerald.webp"
             alt=""
             width={110}
             height={120}
@@ -48,6 +48,15 @@ export function OpeningQuoteSection() {
           <p className="font-cormorant mt-5 text-[0.8125rem] font-semibold tracking-[0.26em] uppercase text-[#DFC896]">
             {INVITATION_DATA.quote.source}
           </p>
+        </MotionReveal>
+
+        <MotionReveal preset="fade" delay={0.3} duration={0.75}>
+          <div className="mt-7 flex flex-col items-center gap-3">
+            <span aria-hidden="true" className="h-8 w-px bg-gradient-to-b from-[#C8A96A]/65 to-transparent" />
+            <p className="font-cormorant max-w-[30ch] text-[0.95rem] italic leading-relaxed text-[#B9C4B0]">
+              Dari teduh doa itu, dua langkah dipertemukan dalam satu ikatan...
+            </p>
+          </div>
         </MotionReveal>
       </div>
     </BotanicalSection>

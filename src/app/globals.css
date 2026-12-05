@@ -76,7 +76,7 @@ html {
   background-color: var(--bg-velvet);
   background-image:
     radial-gradient(circle at 50% 18%, rgba(44, 86, 63, 0.34), rgba(8, 18, 13, 0.84) 82%),
-    url("/assets/ref/owlink/7e56d6d0-d8d5-11f1-b610-6fa5a6b0bfa3.jpg");
+    url("/assets/textures/emerald-crushed-velvet.webp");
   background-size: cover, cover;
   background-position: center, center;
   background-repeat: no-repeat;
@@ -87,7 +87,7 @@ html {
   background-color: var(--bg-pine);
   background-image:
     linear-gradient(to bottom, rgba(7, 16, 11, 0.72), rgba(11, 25, 18, 0.76)),
-    url("/assets/ref/owlink/7ef93150-d8d5-11f1-b610-6fa5a6b0bfa3.jpg");
+    url("/assets/textures/emerald-crushed-velvet.webp");
   background-size: cover, cover;
   background-position: center, center;
   background-repeat: no-repeat;
@@ -171,7 +171,7 @@ html {
   }
 }
 
-/* Reference-accurate botanical sway keyframes from annajeremiah.katsudoto.id */
+/* Botanical gentle sway keyframes */
 @keyframes animLeft {
   0%,
   100% {

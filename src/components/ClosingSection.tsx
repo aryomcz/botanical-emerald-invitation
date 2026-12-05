@@ -88,11 +88,21 @@ export function ClosingSection({ guestName }: ClosingSectionProps) {
         <div className="absolute inset-0 bg-gradient-to-b from-[#08120D] via-[#091811]/72 to-[#07120C]/92" />
       </div>
 
+      {/* Top Entrance Twilight Blend */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[4] h-20 bg-gradient-to-b from-[#07120C] via-[#07120C]/60 to-transparent"
+      />
+
       {/* Top Hanging Botanical Canopy */}
       <div
         ref={canopyLeftRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -top-4 -left-8 z-[3] w-[38%] will-change-transform"
+        className="pointer-events-none absolute top-0 -left-8 z-[3] w-[38%] will-change-transform"
+        style={{
+          maskImage: "linear-gradient(to bottom, transparent 0%, black 22%, black 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 22%, black 100%)",
+        }}
       >
         <MotionReveal preset="fade-down" delay={0.05} duration={0.85} distance={20}>
           <Image
@@ -109,7 +119,11 @@ export function ClosingSection({ guestName }: ClosingSectionProps) {
       <div
         ref={canopyRightRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -top-4 -right-8 z-[3] w-[38%] will-change-transform"
+        className="pointer-events-none absolute top-0 -right-8 z-[3] w-[38%] will-change-transform"
+        style={{
+          maskImage: "linear-gradient(to bottom, transparent 0%, black 22%, black 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 22%, black 100%)",
+        }}
       >
         <MotionReveal preset="fade-down" delay={0.05} duration={0.85} distance={20}>
           <Image

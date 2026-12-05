@@ -12,7 +12,6 @@ import { BrideGroomSection } from "@/components/BrideGroomSection";
 import { LoveStorySection } from "@/components/LoveStorySection";
 import { EventSection } from "@/components/EventSection";
 import { HorizontalGallery } from "@/components/HorizontalGallery";
-import { DresscodeSection } from "@/components/DresscodeSection";
 import { ClosingSection } from "@/components/ClosingSection";
 import { MusicPlayer } from "@/components/MusicPlayer";
 
@@ -151,8 +150,8 @@ function InvitationContent({
       <div className="min-h-dvh w-full bg-[#07110C] overflow-x-clip lg:grid lg:grid-cols-[minmax(0,1fr)_430px_minmax(0,1fr)]">
         <EditorialSidePanel
           side="left"
-          bgSrc="/assets/ref/katsudoto/bg-cv.png"
-          floralSrc="/assets/ref/owlink/7d3f2540-d8d5-11f1-b610-6fa5a6b0bfa3.png"
+          bgSrc="/assets/textures/willow-mist-portrait.webp"
+          floralSrc="/assets/florals/calla-stem-emerald.webp"
           floralClass="animate-sway-left pointer-events-none absolute -bottom-10 -left-8 h-auto w-36 opacity-55"
           topLabel="The Wedding Of"
           topTitle={INVITATION_DATA.dateDisplay}
@@ -164,7 +163,7 @@ function InvitationContent({
           onOpenPhoto={handleOpenSidePhoto}
           footerSlot={
             <>
-              <Image src="/assets/ref/katsudoto/Orn-03.png" alt="" width={48} height={24} aria-hidden="true" className="opacity-70" />
+              <Image src="/assets/ornaments/filigree-crest-ivory.webp" alt="" width={48} height={24} aria-hidden="true" className="opacity-70" />
               <p className="font-cormorant max-w-[280px] text-[1rem] font-medium leading-relaxed text-[#E4ECE0]">{INVITATION_DATA.venueShort}</p>
             </>
           }
@@ -177,14 +176,13 @@ function InvitationContent({
           <LoveStorySection />
           <EventSection />
           <HorizontalGallery />
-          {/* <DresscodeSection /> */}
           <ClosingSection guestName={guestName} />
         </main>
 
         <EditorialSidePanel
           side="right"
-          bgSrc="/assets/ref/katsudoto/bg-pp.png"
-          floralSrc="/assets/ref/katsudoto/Orn-12.png"
+          bgSrc="/assets/textures/willow-mist-landscape.webp"
+          floralSrc="/assets/florals/orchid-cascade-white.webp"
           floralClass="animate-sway-right pointer-events-none absolute -top-6 -right-8 h-auto w-28 opacity-65 min-[1400px]:-right-4 min-[1400px]:w-36"
           topLabel="Kepada Yth. Tamu Undangan"
           topTitle={guestName}

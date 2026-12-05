@@ -286,7 +286,7 @@ export function EnvelopeCover({
           className="pointer-events-none absolute inset-x-0 top-0 h-80 opacity-28 mix-blend-soft-light"
           style={{ maskImage: "linear-gradient(to bottom, black 35%, transparent 100%)" }}
         >
-          <Image src="/assets/ref/katsudoto/bg-cv.png" alt="" fill sizes="430px" priority className="object-cover object-top" />
+          <Image src="/assets/textures/willow-mist-portrait.webp" alt="" fill sizes="430px" loading="eager" className="object-cover object-top" />
         </div>
 
         <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[28px] border border-[#C8A96A]/22" />
@@ -313,7 +313,7 @@ export function EnvelopeCover({
               alt=""
               width={600}
               height={632}
-              priority
+              preload
               className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-auto w-full drop-shadow-[0_24px_40px_rgba(0,0,0,0.68)]"
             />
 
@@ -325,8 +325,8 @@ export function EnvelopeCover({
               className="absolute bottom-[36%] left-[29%] z-15 w-[42%] cursor-pointer will-change-transform"
             >
               <div className="relative">
-                <Image src="/assets/ref/katsudoto/Orn-19.png" alt="" width={580} height={908} className="animate-sway-center h-auto w-full drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)]" />
-                <Image src="/assets/ref/katsudoto/Orn-15.png" alt="" width={388} height={492} aria-hidden="true" className="pointer-events-none absolute right-[-14%] bottom-[8%] w-[64%] drop-shadow-[0_8px_16px_rgba(0,0,0,0.45)]" />
+                <Image src="/assets/florals/calla-freesia-tall.webp" alt="" width={580} height={908} className="animate-sway-center h-auto w-full drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)]" />
+                <Image src="/assets/florals/calla-trio-ivory.webp" alt="" width={388} height={492} aria-hidden="true" className="pointer-events-none absolute right-[-14%] bottom-[8%] w-[64%] drop-shadow-[0_8px_16px_rgba(0,0,0,0.45)]" />
               </div>
             </div>
 
@@ -336,7 +336,7 @@ export function EnvelopeCover({
               onMouseLeave={(e) => hoverSlot(e.currentTarget, "leftFlora", false, { rotation: 0 })}
               className="absolute bottom-[45%] left-[2%] z-16 w-[36%] cursor-pointer will-change-transform"
             >
-              <Image src="/assets/florals/pinterest-ivory-peony-blooms.webp" alt="" width={680} height={680} className="animate-sway-left h-auto w-full drop-shadow-[0_10px_18px_rgba(0,0,0,0.48)]" />
+              <Image src="/assets/florals/ivory-peony-blooms.webp" alt="" width={680} height={680} className="animate-sway-left h-auto w-full drop-shadow-[0_10px_18px_rgba(0,0,0,0.48)]" />
             </div>
 
             <div
@@ -346,8 +346,8 @@ export function EnvelopeCover({
               className="absolute right-[1%] bottom-[50%] z-16 w-[38%] cursor-pointer will-change-transform"
             >
               <div className="relative">
-                <Image src="/assets/ref/katsudoto/Orn-13.png" alt="" width={304} height={544} className="animate-sway-right ml-auto h-auto w-[68%] drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" />
-                <Image src="/assets/florals/pinterest-white-orchid-blooms.webp" alt="" width={680} height={420} aria-hidden="true" className="pointer-events-none absolute -right-[4%] -bottom-[14%] w-[88%] drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" />
+                <Image src="/assets/florals/anthurium-trio-white.webp" alt="" width={304} height={544} className="animate-sway-right ml-auto h-auto w-[68%] drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" />
+                <Image src="/assets/florals/white-orchid-blooms.webp" alt="" width={680} height={420} aria-hidden="true" className="pointer-events-none absolute -right-[4%] -bottom-[14%] w-[88%] drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" />
               </div>
             </div>
 
@@ -408,7 +408,7 @@ export function EnvelopeCover({
               aria-label={`Kartu Save the Date ${INVITATION_DATA.dateDisplay}`}
               className="deckled-paper absolute right-[6%] bottom-[30%] z-24 flex h-[36%] w-[41%] cursor-pointer flex-col items-center justify-start rounded-t-xl border border-[#C8A96A]/65 px-2.5 pt-2.5 text-center shadow-[0_14px_28px_rgba(0,0,0,0.45)] will-change-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DFC896]"
             >
-              <Image src="/assets/ref/katsudoto/Orn-03.png" alt="" width={28} height={14} aria-hidden="true" className="opacity-55 invert" />
+              <Image src="/assets/ornaments/filigree-crest-ivory.webp" alt="" width={28} height={14} aria-hidden="true" className="opacity-55 invert" />
               <span className="font-cormorant mt-0.5 text-[9px] font-bold tracking-[0.22em] uppercase text-[#7A5C25]">Save the Date</span>
               <span className="font-instrument mt-0.5 text-[1.15rem] leading-none text-[#17271D]">{INVITATION_DATA.cover.dateCompact}</span>
               <span className="my-1.5 h-px w-8 bg-[#C8A96A]/65" />
@@ -423,7 +423,7 @@ export function EnvelopeCover({
               alt=""
               width={600}
               height={422}
-              priority
+              loading="eager"
               className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-auto w-full drop-shadow-[0_-6px_16px_rgba(0,0,0,0.45)]"
             />
 
@@ -434,8 +434,8 @@ export function EnvelopeCover({
               onMouseLeave={(e) => hoverSlot(e.currentTarget, "frontCluster", false, { rotation: 0 })}
               className="pointer-events-auto absolute right-[20%] bottom-[12%] left-[24%] z-34 h-[26%] cursor-pointer will-change-transform"
             >
-              <Image src="/assets/ref/katsudoto/Orn-17.png" alt="" width={752} height={512} aria-hidden="true" className="pointer-events-none absolute right-[4%] bottom-[2%] w-[54%] rotate-[6deg] opacity-90 drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]" />
-              <Image src="/assets/ref/katsudoto/Orn-14.png" alt="" width={360} height={360} aria-hidden="true" className="pointer-events-none absolute bottom-[28%] left-[12%] w-[32%] -rotate-[12deg] drop-shadow-[0_10px_18px_rgba(0,0,0,0.48)]" />
+              <Image src="/assets/ornaments/pearl-drape-ivory.webp" alt="" width={752} height={512} aria-hidden="true" className="pointer-events-none absolute right-[4%] bottom-[2%] w-[54%] rotate-[6deg] opacity-90 drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]" />
+              <Image src="/assets/florals/orchid-cluster-ivory.webp" alt="" width={360} height={360} aria-hidden="true" className="pointer-events-none absolute bottom-[28%] left-[12%] w-[32%] -rotate-[12deg] drop-shadow-[0_10px_18px_rgba(0,0,0,0.48)]" />
             </div>
 
             {/* Layer 7 (z-40): Gold Wax Seal Centered on Velvet V-Apex */}
@@ -447,14 +447,14 @@ export function EnvelopeCover({
               className="group absolute bottom-[29%] left-1/2 z-40 -translate-x-1/2 translate-y-1/2 cursor-pointer rounded-full transition-transform duration-300 hover:scale-108 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFC896]"
             >
               <span aria-hidden="true" className="absolute -inset-2 rounded-full border border-[#DFC896]/55 opacity-75 transition-transform duration-500 group-hover:scale-115" />
-              <Image src="/assets/ornaments/wax-seal-gold.webp" alt="Segel lilin emas" width={64} height={64} priority className="h-14 w-14 rounded-full object-cover shadow-[0_12px_26px_rgba(0,0,0,0.78)]" />
+              <Image src="/assets/ornaments/wax-seal-gold.webp" alt="Segel lilin emas" width={64} height={64} loading="eager" className="h-14 w-14 rounded-full object-cover shadow-[0_12px_26px_rgba(0,0,0,0.78)]" />
             </button>
           </div>
         </div>
 
         <footer ref={footerRef} className="relative z-20 flex w-full flex-col items-center gap-2.5 pb-1 text-center">
           <div className="mb-0.5 flex flex-col items-center">
-            <p className="font-cormorant text-[10px] tracking-[0.26em] uppercase text-[#B9C4B0]">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <p className="font-cormorant text-[10px] tracking-[0.26em] uppercase text-[#B9C4B0]">Kepada Yth. Tamu Undangan</p>
             <p className="font-instrument mt-0.5 max-w-[300px] text-[1.4rem] leading-tight italic text-[#F6EEDC]">{guestName}</p>
           </div>
 
@@ -467,15 +467,6 @@ export function EnvelopeCover({
             <MailOpen className="h-4 w-4" aria-hidden="true" />
             <span>{isOpening ? "Membuka Undangan..." : "Open Invitation"}</span>
           </button>
-
-          {/* <p className="inline-flex items-center gap-1.5 font-cormorant text-[11px] tracking-[0.16em] text-[#B9C4B0]/90">
-            <Sparkles className="h-3 w-3 text-[#C8A96A]" aria-hidden="true" />
-            <span>
-              {isPhotoExpanded
-                ? "Klik foto lagi untuk berganti, atau tekan segel emas untuk masuk"
-                : "Sentuh bunga & kartu, atau klik foto / segel emas"}
-            </span>
-          </p> */}
         </footer>
       </div>
     </div>

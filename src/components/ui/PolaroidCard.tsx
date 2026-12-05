@@ -65,7 +65,7 @@ export function PolaroidCard({
           }`}
         >
           <Image
-            src="/assets/ref/katsudoto/Orn-12.png"
+            src="/assets/florals/orchid-cascade-white.webp"
             alt=""
             fill
             sizes="90px"

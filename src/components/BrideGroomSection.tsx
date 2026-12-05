@@ -34,7 +34,7 @@ export function BrideGroomSection() {
         <MotionReveal preset="fade-down" delay={0.04} duration={0.85} distance={22}>
           <div className="relative">
             <Image
-              src="/assets/ref/katsudoto/Orn-20.png"
+              src="/assets/florals/amaranthus-hanging-green.webp"
               alt=""
               width={564}
               height={848}
@@ -43,7 +43,7 @@ export function BrideGroomSection() {
             />
             <div className="absolute top-1 left-4 w-20 -scale-x-100">
               <Image
-                src="/assets/ref/katsudoto/Orn-12.png"
+                src="/assets/florals/orchid-cascade-white.webp"
                 alt=""
                 width={512}
                 height={636}
@@ -61,7 +61,7 @@ export function BrideGroomSection() {
           <div className="relative">
             <div className="ml-auto w-24 -scale-x-100">
               <Image
-                src="/assets/ref/katsudoto/Orn-20.png"
+                src="/assets/florals/amaranthus-hanging-green.webp"
                 alt=""
                 width={564}
                 height={848}
@@ -70,7 +70,7 @@ export function BrideGroomSection() {
               />
             </div>
             <Image
-              src="/assets/ref/katsudoto/Orn-12.png"
+              src="/assets/florals/orchid-cascade-white.webp"
               alt=""
               width={512}
               height={636}
@@ -87,7 +87,7 @@ export function BrideGroomSection() {
           <div className="relative">
             <div className="w-24 rotate-[8deg]">
               <Image
-                src="/assets/ref/katsudoto/Orn-22.png"
+                src="/assets/florals/calla-leaf-bouquet.webp"
                 alt=""
                 width={364}
                 height={676}
@@ -96,7 +96,7 @@ export function BrideGroomSection() {
               />
             </div>
             <Image
-              src="/assets/ref/katsudoto/Orn-18.png"
+              src="/assets/florals/dahlia-cluster-ivory.webp"
               alt=""
               width={696}
               height={328}
@@ -113,7 +113,7 @@ export function BrideGroomSection() {
           <div className="relative">
             <div className="ml-auto w-24 -scale-x-100 -rotate-[8deg]">
               <Image
-                src="/assets/ref/katsudoto/Orn-22.png"
+                src="/assets/florals/calla-leaf-bouquet.webp"
                 alt=""
                 width={364}
                 height={676}
@@ -123,7 +123,7 @@ export function BrideGroomSection() {
             </div>
             <div className="absolute -right-2 -bottom-2 w-36 -scale-x-100">
               <Image
-                src="/assets/ref/katsudoto/Orn-18.png"
+                src="/assets/florals/dahlia-cluster-ivory.webp"
                 alt=""
                 width={696}
                 height={328}
@@ -156,7 +156,6 @@ export function BrideGroomSection() {
               <OvalLacePortrait
                 src="/photos/bride.webp"
                 alt={`Potret ${couple.brideFull}`}
-                variant="lace"
                 sizes="300px"
                 onClick={() => openLightbox(COUPLE_PORTRAIT_SLIDES, 0)}
               />
@@ -167,7 +166,7 @@ export function BrideGroomSection() {
             >
               <MotionReveal preset="fade-right" delay={0.24} duration={0.75} distance={18}>
                 <Image
-                  src="/assets/ref/katsudoto/Orn-14.png"
+                  src="/assets/florals/orchid-cluster-ivory.webp"
                   alt=""
                   width={360}
                   height={360}
@@ -207,7 +206,6 @@ export function BrideGroomSection() {
               <OvalLacePortrait
                 src="/photos/groom.webp"
                 alt={`Potret ${couple.groomFull}`}
-                variant="lace"
                 sizes="300px"
                 onClick={() => openLightbox(COUPLE_PORTRAIT_SLIDES, 1)}
               />
@@ -219,7 +217,7 @@ export function BrideGroomSection() {
               <MotionReveal preset="fade-left" delay={0.24} duration={0.75} distance={18}>
                 <div className="-scale-x-100">
                   <Image
-                    src="/assets/ref/katsudoto/Orn-14.png"
+                    src="/assets/florals/orchid-cluster-ivory.webp"
                     alt=""
                     width={360}
                     height={360}
@@ -243,9 +241,12 @@ export function BrideGroomSection() {
         </article>
       </div>
 
-      <div className="relative z-10">
+      <div className="relative z-10 text-center">
         <MotionReveal preset="fade-up" delay={0.08} duration={0.7} distance={14}>
-          <LaceDivider variant="filigree" className="mt-10 mb-0" />
+          <LaceDivider variant="filigree" tone="dark" className="mt-10 mb-3" />
+          <p className="font-cormorant mx-auto max-w-[30ch] text-[0.95rem] italic leading-relaxed text-[#465747]">
+            Sebuah perjalanan yang tumbuh perlahan dari musim ke musim...
+          </p>
         </MotionReveal>
       </div>
     </BotanicalSection>

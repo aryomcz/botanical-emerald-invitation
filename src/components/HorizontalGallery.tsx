@@ -65,7 +65,7 @@ export function HorizontalGallery() {
       {/* Velvet theater curtain texture */}
       <div className="pointer-events-none absolute inset-0 opacity-22 mix-blend-soft-light">
         <Image
-          src="/assets/ref/katsudoto/bg-ff.png"
+          src="/assets/textures/velvet-curtain-drape.webp"
           alt=""
           fill
           sizes="430px"
@@ -73,14 +73,24 @@ export function HorizontalGallery() {
         />
       </div>
 
+      {/* Seamless Top & Bottom Atmospheric Fades */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-20 bg-gradient-to-b from-[#08120D] via-[#08120D]/60 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-20 bg-gradient-to-t from-[#07120C] via-[#07120C]/65 to-transparent"
+      />
+
       {/* Floral accent corners */}
       <Image
-        src="/assets/ref/katsudoto/Orn-16.png"
+        src="/assets/florals/gypsophila-spray-white.webp"
         alt=""
         width={130}
         height={210}
         aria-hidden="true"
-        className="animate-sway-right pointer-events-none absolute top-2 -right-8 z-0 w-28 opacity-45"
+        className="animate-sway-right pointer-events-none absolute top-4 -right-8 z-[2] w-28 opacity-45"
       />
 
       <div className="relative z-10 px-6 text-center">
@@ -89,7 +99,7 @@ export function HorizontalGallery() {
         </p>
         <h2 className="section-heading mt-1 text-[#F6EEDC]">Potret Kebersamaan</h2>
         <p className="body-copy mx-auto mt-2 max-w-[34ch] text-[#B9C4B0]">
-          Rangkaian kenangan menjelang hari bahagia kami. Klik foto untuk memperbesar.
+          Dari kabut pagi hingga temaram senja, setiap bingkai menyimpan langkah kami menuju hari bahagia. Klik foto untuk memperbesar.
         </p>
       </div>
 

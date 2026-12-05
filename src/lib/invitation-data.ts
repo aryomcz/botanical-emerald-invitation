@@ -23,19 +23,6 @@ export interface GalleryPhoto {
   caption: string;
 }
 
-export interface LightboxPhotoItem {
-  src: string;
-  alt: string;
-  title: string;
-  description: string;
-}
-
-export interface DresscodeSwatch {
-  name: string;
-  hex: string;
-  note: string;
-}
-
 export interface LightboxSlide {
   src: string;
   alt: string;
@@ -116,9 +103,9 @@ export const INVITATION_DATA = {
       year: "2022",
       title: "Pertemuan Pertama",
       summary:
-        "Berawal dari kolaborasi desain arsitektur dan lanskap botani di Jakarta Selatan. Diskusi sore tentang taman kota perlahan tumbuh menjadi percakapan hangat setiap hari.",
-      photo: "/photos/couple-hero.webp",
-      photoAlt: "Nadia dan Arga berjalan di taman botani",
+        "Berawal dari kolaborasi desain arsitektur dan lanskap botani di Jakarta Selatan. Diskusi sore di antara sketsa taman perlahan tumbuh menjadi percakapan hangat setiap hari.",
+      photo: "/photos/story-2022-meeting.webp",
+      photoAlt: "Nadia dan Arga berbincang hangat di pendopo taman dengan sketsa arsitektur",
       caption: "Senayan, 2022",
       withOrchidTape: true,
     },
@@ -126,9 +113,9 @@ export const INVITATION_DATA = {
       year: "2024",
       title: "Tumbuh Bersama",
       summary:
-        "Dua tahun penuh perjalanan, tawa sederhana di akhir pekan, dan doa yang saling menguatkan dalam setiap musim kehidupan kami berdua.",
-      photo: "/photos/bride.webp",
-      photoAlt: "Nadia membawa rangkaian anggrek putih",
+        "Dua tahun penuh perjalanan, langkah beriring di bawah rintik hujan, dan doa yang saling menguatkan dalam setiap musim kehidupan kami berdua.",
+      photo: "/photos/story-2024-growing.webp",
+      photoAlt: "Nadia dan Arga berjalan bersama di bawah payung di taman botani",
       caption: "Musim Hujan, 2024",
     },
     {
@@ -136,8 +123,8 @@ export const INVITATION_DATA = {
       title: "Ikatan Suci",
       summary:
         "Di hadapan kedua keluarga besar, kami mengikat janji untuk merawat taman kehidupan bersama selamanya dengan penuh syukur.",
-      photo: "/photos/groom.webp",
-      photoAlt: "Arga mengenakan setelan jas hijau emerald",
+      photo: "/photos/story-2026-promise.webp",
+      photoAlt: "Nadia dan Arga saling menggenggam tangan di bawah lengkung konservatori anggrek",
       caption: "Menuju Hari Bahagia, 2026",
       withOrchidTape: true,
     },
@@ -145,37 +132,25 @@ export const INVITATION_DATA = {
   galleryPhotos: [
     {
       src: "/photos/couple-hero.webp",
-      alt: "Potret prewedding Nadia dan Arga di hutan berkabut",
+      alt: "Potret prewedding Nadia dan Arga di taman botani berkabut",
       caption: "Kabut pagi di taman botani",
     },
     {
-      src: "/photos/bride.webp",
-      alt: "Potret Nadia memegang bunga anggrek putih",
-      caption: "Keanggunan dalam balutan gading",
+      src: "/photos/gallery-glasshouse-walk.webp",
+      alt: "Nadia dan Arga melangkah bergandengan tangan di pendopo kaca",
+      caption: "Langkah beriring di pendopo kaca",
     },
     {
-      src: "/photos/groom.webp",
-      alt: "Potret Arga dengan jas hijau tua dan calla lily",
-      caption: "Langkah mantap menuju akad",
+      src: "/photos/gallery-botanical-vow.webp",
+      alt: "Nadia dan Arga duduk berdampingan dikelilingi anggrek putih",
+      caption: "Teduh kasih di sela anggrek putih",
     },
     {
-      src: "/photos/forest-backdrop.webp",
-      alt: "Pemandangan pegunungan pinus berkabut",
-      caption: "Nuansa alam tempat janji diucapkan",
-    },
-    {
-      src: "/photos/couple-hero.webp",
-      alt: "Kebersamaan Nadia dan Arga",
-      caption: "Satu taman, satu tujuan",
+      src: "/photos/gallery-twilight-lanterns.webp",
+      alt: "Nadia dan Arga di bawah cahaya lentera senja dalam konservatori",
+      caption: "Cahaya senja menjelang janji suci",
     },
   ] satisfies GalleryPhoto[],
-  dresscodeSwatches: [
-    { name: "Deep Forest", hex: "#12261D", note: "Hijau hutan gelap" },
-    { name: "Emerald Moss", hex: "#1E3A2F", note: "Zamrud lumut" },
-    { name: "Botanical Sage", hex: "#738C78", note: "Hijau daun lembut" },
-    { name: "Champagne Sand", hex: "#DFC896", note: "Krem sampanye" },
-    { name: "Warm Taupe", hex: "#8C7B6B", note: "Cokelat bumi hangat" },
-  ] satisfies DresscodeSwatch[],
   defaultWaTemplate:
     "Kepada Yth. {nama},\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami, Nadia & Arga.\n\nInformasi lengkap acara dapat diakses melalui tautan undangan digital berikut:\n{link}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.\n\nTerima kasih.",
 };

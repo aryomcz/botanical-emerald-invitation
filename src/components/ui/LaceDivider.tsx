@@ -3,12 +3,14 @@ import Image from "next/image";
 interface LaceDividerProps {
   variant?: "trim" | "filigree";
   position?: "top" | "bottom";
+  tone?: "light" | "dark";
   className?: string;
 }
 
 export function LaceDivider({
   variant = "filigree",
   position,
+  tone = "light",
   className = "",
 }: LaceDividerProps) {
   if (position || variant === "trim") {
@@ -24,7 +26,7 @@ export function LaceDivider({
         } ${className}`}
       >
         <Image
-          src="/assets/ref/owlink/27c9eb10-96d9-11f1-b5a2-77a9ea965c5c.png"
+          src="/assets/ornaments/lace-trim-horizontal.webp"
           alt=""
           width={430}
           height={48}
@@ -34,20 +36,23 @@ export function LaceDivider({
     );
   }
 
+  const ruleTone = tone === "dark" ? "to-[#8E6F36]/55" : "to-[#C8A96A]/60";
+  const imgTone = tone === "dark" ? "opacity-85 brightness-[0.48] sepia" : "opacity-80";
+
   return (
     <div
       aria-hidden="true"
       className={`my-5 flex items-center justify-center gap-3 ${className}`}
     >
-      <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#C8A96A]/60" />
+      <span className={`h-px w-10 bg-gradient-to-r from-transparent ${ruleTone}`} />
       <Image
-        src="/assets/ref/katsudoto/Orn-03.png"
+        src="/assets/ornaments/filigree-crest-ivory.webp"
         alt=""
         width={48}
         height={24}
-        className="h-4 w-auto opacity-80"
+        className={`h-4 w-auto ${imgTone}`}
       />
-      <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#C8A96A]/60" />
+      <span className={`h-px w-10 bg-gradient-to-l from-transparent ${ruleTone}`} />
     </div>
   );
 }

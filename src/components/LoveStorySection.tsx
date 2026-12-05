@@ -55,7 +55,7 @@ export function LoveStorySection() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () => `+=${(chapters.length - 1) * 300}`,
+          end: () => `+=${(chapters.length - 1) * 520}`,
           pin: true,
           scrub: 0.35,
           refreshPriority: 2,
@@ -79,18 +79,18 @@ export function LoveStorySection() {
         const nextTilt = (i + 1) % 2 === 1 ? 2.2 : -2.2;
         tl.to(
           cards[i],
-          { autoAlpha: 0, y: -18, duration: 0.32, ease: "power2.in" },
-          i + 0.14
+          { autoAlpha: 0, y: -18, duration: 0.2, ease: "power2.in" },
+          i + 0.32
         )
           .to(
             photos[i],
-            { autoAlpha: 0, y: -20, scale: 0.94, duration: 0.32, ease: "power2.in" },
-            i + 0.14
+            { autoAlpha: 0, y: -20, scale: 0.94, duration: 0.2, ease: "power2.in" },
+            i + 0.32
           )
           .to(
             cards[i + 1],
-            { autoAlpha: 1, y: 0, duration: 0.36, ease: "power2.out" },
-            i + 0.36
+            { autoAlpha: 1, y: 0, duration: 0.24, ease: "power2.out" },
+            i + 0.48
           )
           .to(
             photos[i + 1],
@@ -99,15 +99,15 @@ export function LoveStorySection() {
               y: 0,
               scale: 1,
               rotation: nextTilt,
-              duration: 0.36,
+              duration: 0.24,
               ease: "power2.out",
             },
-            i + 0.36
+            i + 0.48
           );
       }
 
-      // Hold the final chapter cleanly so total timeline duration equals chapters.length - 1
-      tl.to({}, { duration: 0.28 }, chapters.length - 1 - 0.28);
+      // Pad timeline length to match (chapters.length - 1) so midpoints align with 0.25 and 0.75
+      tl.set({}, {}, chapters.length - 1);
 
       return () => {
         triggerRef.current = null;
@@ -135,10 +135,10 @@ export function LoveStorySection() {
       className="bv-velvet relative flex h-lvh min-h-[660px] w-full flex-col justify-between overflow-hidden px-5 py-7 pb-[max(2.25rem,env(safe-area-inset-bottom))] text-[#F6EEDC] sm:py-9"
     >
       {/* Top-Left Velvet Rose Cluster */}
-      <div aria-hidden="true" className="pointer-events-none absolute -top-4 -left-6 z-[1] w-28">
+      <div aria-hidden="true" className="pointer-events-none absolute top-2 -left-6 z-[1] w-28">
         <MotionReveal preset="fade-down" delay={0.04} duration={0.8} distance={20}>
           <Image
-            src="/assets/ref/owlink/7eb65bf0-d8d5-11f1-b610-6fa5a6b0bfa3.png"
+            src="/assets/florals/peony-cluster-emerald.webp"
             alt=""
             width={220}
             height={190}
@@ -149,11 +149,11 @@ export function LoveStorySection() {
       </div>
 
       {/* Top-Right Draped Pearls + Cascading White Orchid */}
-      <div aria-hidden="true" className="pointer-events-none absolute -top-3 -right-8 z-[1] w-32">
+      <div aria-hidden="true" className="pointer-events-none absolute top-2 -right-8 z-[1] w-32">
         <MotionReveal preset="fade-down" delay={0.04} duration={0.8} distance={20}>
           <div className="relative">
             <Image
-              src="/assets/ref/katsudoto/Orn-17.png"
+              src="/assets/ornaments/pearl-drape-ivory.webp"
               alt=""
               width={280}
               height={190}
@@ -161,7 +161,7 @@ export function LoveStorySection() {
               className="h-auto w-32 opacity-35"
             />
             <Image
-              src="/assets/ref/katsudoto/Orn-12.png"
+              src="/assets/florals/orchid-cascade-white.webp"
               alt=""
               width={512}
               height={636}
@@ -173,11 +173,11 @@ export function LoveStorySection() {
       </div>
 
       {/* Bottom-Left Velvet Rose + White Orchid Peek */}
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-3 -left-6 z-[1] w-28">
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-3 -left-6 z-[3] w-28">
         <MotionReveal preset="fade-up" delay={0.14} duration={0.8} distance={20}>
           <div className="relative">
             <Image
-              src="/assets/ref/owlink/7e77f360-d8d5-11f1-b610-6fa5a6b0bfa3.png"
+              src="/assets/florals/rose-bud-emerald.webp"
               alt=""
               width={180}
               height={196}
@@ -185,7 +185,7 @@ export function LoveStorySection() {
               className="animate-sway-left h-auto w-24 opacity-50"
             />
             <Image
-              src="/assets/ref/katsudoto/Orn-14.png"
+              src="/assets/florals/orchid-cluster-ivory.webp"
               alt=""
               width={360}
               height={360}
@@ -197,12 +197,12 @@ export function LoveStorySection() {
       </div>
 
       {/* Bottom-Right Mirrored Velvet Rose + White Orchid Peek */}
-      <div aria-hidden="true" className="pointer-events-none absolute -right-6 -bottom-3 z-[1] w-28">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-6 bottom-3 z-[3] w-28">
         <MotionReveal preset="fade-up" delay={0.14} duration={0.8} distance={20}>
           <div className="relative">
             <div className="ml-auto w-24 -scale-x-100">
               <Image
-                src="/assets/ref/owlink/7e77f360-d8d5-11f1-b610-6fa5a6b0bfa3.png"
+                src="/assets/florals/rose-bud-emerald.webp"
                 alt=""
                 width={180}
                 height={196}
@@ -212,7 +212,7 @@ export function LoveStorySection() {
             </div>
             <div className="absolute right-2 -bottom-1 w-16 -scale-x-100">
               <Image
-                src="/assets/ref/katsudoto/Orn-14.png"
+                src="/assets/florals/orchid-cluster-ivory.webp"
                 alt=""
                 width={360}
                 height={360}
@@ -223,6 +223,12 @@ export function LoveStorySection() {
           </div>
         </MotionReveal>
       </div>
+
+      {/* Smooth Bottom Atmospheric Blend into EventSection */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-20 bg-gradient-to-t from-[#08120D] via-[#08120D]/70 to-transparent"
+      />
 
       {/* Top Header + Chapter Year Stepper */}
       <header className="relative z-10 text-center">
@@ -274,7 +280,7 @@ export function LoveStorySection() {
                   }`}
                 >
                   <Image
-                    src="/assets/ref/katsudoto/Orn-09.png"
+                    src="/assets/ornaments/paper-torn-edge.webp"
                     alt=""
                     width={380}
                     height={120}
